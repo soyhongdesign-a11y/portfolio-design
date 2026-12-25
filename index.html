@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8" data-own=""/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" data-own="" name="viewport"/>
+<title data-own="">Soy Hong Portfolio</title>
+<style data-own="">
+@font-face{font-family:"Google Sans";src:url(fonts/GoogleSans.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Google Sans";src:url(fonts/GoogleSans-Italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:Lora;src:url(fonts/Lora.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:Lora;src:url(fonts/Lora-Italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+
+.cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;display:flex;align-items:center;gap:8px;height:22px;padding:0;background:transparent;color:#fff;font:500 13px/1 "Google Sans",-apple-system,sans-serif;white-space:nowrap;opacity:0;transition:opacity .2s,background .18s,padding .18s;will-change:transform}
+.cur::before{content:"";flex:none;width:12px;height:12px;background:var(--ed-key);transition:width .18s,height .18s,background .18s}
+.cur span{max-width:0;overflow:hidden;transition:max-width .25s}
+.cur.on{opacity:1}
+.cur.label{background:var(--ed-key);padding:0 10px 0 8px;height:30px}
+.cur.label::before{width:8px;height:8px;background:#fff}
+.cur.label span{max-width:320px}
+html.editing .cur{display:none}
+@media (pointer:coarse){.cur{display:none}}
+
+[data-view][class]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .45 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.08'/></svg>");background-size:180px 180px}
+[data-view].v-home::before{display:none}
+
+*{box-sizing:border-box}
+:root{--page:#FBFBFB;--ed-bg:#1B2420;--ed-fg:#FFFFFF;--ed-key:#EB4C46;--ed-line:rgba(235,76,70,.55)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#141413;--ed-bg:#ECF1EE;--ed-fg:#141413;--ed-key:#FF6B64;--ed-line:rgba(255,107,100,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--page:#141413;--ed-bg:#ECF1EE;--ed-fg:#141413;--ed-key:#FF6B64;--ed-line:rgba(255,107,100,.6);color-scheme:dark}
+body{margin:0;background:var(--page)}
+[data-view]{min-height:100vh}
+[data-view][hidden]{display:none!important}
+.ed-bar{position:fixed;z-index:50;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;padding:8px;border-radius:999px;background:var(--ed-bg);color:var(--ed-fg);font:500 14px/1 "Google Sans",-apple-system,sans-serif;box-shadow:0 8px 28px -10px rgba(0,0,0,.45)}
+.ed-bar button{font:inherit;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;background:transparent;color:inherit}
+.ed-bar button.pri{background:var(--ed-key);color:#fff}
+.ed-bar button:focus-visible{outline:2px solid var(--ed-key);outline-offset:2px}
+.ed-bar .msg{padding:0 8px;opacity:.8;max-width:260px}
+.ed-bar .msg:empty{display:none}
+html.editing [data-k]{outline:1px dashed var(--ed-line);outline-offset:3px;border-radius:2px;cursor:text}
+html.editing [data-k]:focus{outline:2px solid var(--ed-key);background:rgba(235,76,70,.06)}
+
+.v-home{
+/* Layout: fixed left menu, huge serif sentence, two-column thumbnail grid with the right column dropped. Coral from the CV is the only color. */
+&{
+  --bg:#FBFBFB; --fg:#232B36; --muted:#8A8F96; --soft:#4F5866; --grid:rgba(35,43,54,.06); --line:#E3E1DF; --accent:#EB4C46; --accent-ink:#C0342E; --tile:#F1F1F0; --pill:#FFFFFF;
+  --grain:.05;
+  --serif:Lora,"Iowan Old Style","Times New Roman",serif;
+  --sans:"Google Sans","Noto Sans KR","Apple SD Gothic Neo",-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) &{
+  --bg:#151413; --fg:#ECE9E6; --muted:#8F8A86; --soft:#BDB7B2; --grid:rgba(255,255,255,.05); --line:#2A2726; --accent:#FF6B64; --accent-ink:#FF8F89; --tile:#1D1B1A; --pill:#2A2725; --grain:.08; color-scheme:dark}}
+:root[data-theme="dark"] &{
+  --bg:#151413; --fg:#ECE9E6; --muted:#8F8A86; --soft:#BDB7B2; --grid:rgba(255,255,255,.05); --line:#2A2726; --accent:#FF6B64; --accent-ink:#FF8F89; --tile:#1D1B1A; --pill:#2A2725; --grain:.08; color-scheme:dark}
+*{box-sizing:border-box}
+&{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--sans);position:relative;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+&::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--grain);z-index:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.page{position:relative;z-index:1;margin:0 auto}
+}
+.v-cs{
+/* Layout: 760px reading column, wide 1120px figures. Big serif takeaway per section, 1-2 dark sentences, keyword cards. Green = this project's brand. */
+&{
+  --bg:#FBFBFB; --ink:#232B36; --soft:#4F5866; --muted:#8A8F96; --line:#E3E1DF; --card:#FFFFFF;
+  --key:#EB4C46; --green:#0E8F66; --green-ink:#0B6B4D; --mint:#DDF3E8; --mark:#BDEBD5; --yellow:#F6C944;
+  --serif:Lora,"Iowan Old Style","Times New Roman",serif;
+  --sans:"Google Sans","Noto Sans KR","Apple SD Gothic Neo",-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) &{
+  --key:#FF6B64; --bg:#121514; --ink:#ECF1EE; --soft:#C3CCC7; --muted:#8C9792; --line:#26302B; --card:#1A201D;
+  --green:#3DD9A5; --green-ink:#7FE8C4; --mint:#16302A; --mark:#1F5A45; --yellow:#F6C944; color-scheme:dark}}
+:root[data-theme="dark"] &{
+  --key:#FF6B64; --bg:#121514; --ink:#ECF1EE; --soft:#C3CCC7; --muted:#8C9792; --line:#26302B; --card:#1A201D;
+  --green:#3DD9A5; --green-ink:#7FE8C4; --mint:#16302A; --mark:#1F5A45; --yellow:#F6C944; color-scheme:dark}
+*{box-sizing:border-box}
+&{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+img,video{display:block;max-width:100%;height:auto}
+.col{max-width:720px;margin:0 auto}
+.wide{max-width:720px;margin:0 auto}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 .1em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:860px){.crumb{left:0!important;right:0!important;top:0!important;border-radius:0!important;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px!important;background:var(--bg)!important;box-shadow:0 1px 0 var(--line)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media(max-width:640px){h1{font-size:32px}h2{font-size:26px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fpan .panel{border-radius:16px;padding:48px 16px 0}.fpan{grid-template-columns:1fr}}
+
+@media(min-width:1180px){&.noside{padding-left:max(16px,env(safe-area-inset-left,0px))}}
+}
+</style>
+</head>
+<body>
+<div class="v-home" data-view="home">
+<div class="page">
+<style data-own="">.v-home{
+.bar{height:64px}
+.name{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 22px);left:max(24px,env(safe-area-inset-left,0px));font-size:17px;color:var(--muted)}
+.name:hover{color:var(--fg)}
+.theme{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 16px);right:max(20px,env(safe-area-inset-right,0px));background:none;border:0;color:var(--muted);cursor:pointer;padding:6px;line-height:0}
+.theme:hover{color:var(--fg)}
+}</style>
+<div class="bar">
+<a class="name" data-k="h1" href="#home" id="top">soy</a>
+<button aria-label="Toggle light and dark theme" class="theme" type="button">
+<svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-width="1.4" viewbox="0 0 24 24" width="24"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path></svg>
+</button>
+</div>
+<style data-own="">.v-home{
+.shell>main{grid-column:2;max-width:840px}
+.shell{display:grid;grid-template-columns:max(200px,calc((100vw - 840px) / 2 - 40px)) minmax(0,1fr);gap:0 24px;align-items:start}
+.side{position:fixed;z-index:15;left:max(24px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 330px);display:flex;flex-direction:column;gap:4px}
+.side a{position:relative;font-size:14px;color:var(--muted);padding-left:0;line-height:1.5;transition:color .15s}
+.side a:hover{color:var(--fg)}
+.side a[aria-current]{color:var(--accent)}
+.side a[aria-current]::before{content:"";position:absolute;left:-14px;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--accent)}
+.hero{padding-top:150px;max-width:900px}
+h1{font:400 58px/1.1 var(--serif);letter-spacing:-.022em;margin:0 0 52px}
+.now{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px 48px;max-width:840px;margin:0 0 56px;font-size:16px;line-height:1.6}
+.now h2{font-weight:400;font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 6px}
+.now p{margin:0;color:var(--soft)}
+.logos{max-width:840px;margin:0 0 64px}
+.logos-lab{margin:0 0 14px;font-size:14px;line-height:1.6;color:var(--muted)}
+.track{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.lane{display:flex;flex:none;align-items:center;gap:64px;margin:0;padding:0 32px;list-style:none;animation:logos 25s linear infinite}
+.lane img{display:block;width:auto;max-width:none;filter:grayscale(1);opacity:.55}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) & .lane img{filter:grayscale(1) invert(1);opacity:.6}}
+:root[data-theme="dark"] & .lane img{filter:grayscale(1) invert(1);opacity:.6}
+.lane li{font:500 18px/1.2 var(--sans);letter-spacing:-.01em;color:var(--muted);white-space:nowrap;opacity:.85}
+
+@media (prefers-reduced-motion:reduce){.track{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none}.lane{flex-wrap:wrap;gap:12px 32px;padding:0}.lane[aria-hidden]{display:none}}
+@media(max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .shell>main{grid-column:auto}
+  h1{font-size:38px}
+  .side{position:static;flex-direction:row;gap:20px;padding-top:40px;flex-wrap:wrap}
+  .side a[aria-current]::before{left:-12px}
+  .side a{margin-left:12px;font-size:19px}
+  .hero{padding-top:56px}
+  h1{margin-bottom:48px}
+  .now{grid-template-columns:1fr;margin-bottom:56px}
+}
+}@keyframes logos{to{transform:translateX(-100%)}}</style>
+<div class="shell">
+<nav aria-label="Main" class="side">
+<a aria-current="page" href="#work">Work</a>
+<a href="#ai-coworkers">AI Coworkers</a>
+<a href="#about">About</a>
+</nav>
+<main>
+<section class="hero">
+<h1 data-k="h2">Soy Hong is an experience designer who builds around what people actually do.</h1>
+<div class="now">
+<div><h2 data-k="h3">Currently</h2><p data-k="h4">Global Event Planner @HSAD (LG’s marketing agency)</p></div>
+<div><h2 data-k="h5">Previously</h2><p data-k="h6">Campaign Intern @Estée Lauder Companies Korea<br/>Program Intern @Lighthouse Guild in New York<br/>Corporate Culture Innovation Intern @Hyundai Motor Group</p></div>
+</div>
+<div aria-label="Clients I have worked with" class="logos">
+<p class="logos-lab" data-k="h7">Clients</p>
+<div class="track">
+<ul class="lane"><li><img alt="LG Group" src="img/logos/lg.png" style="height:28px"/></li><li><img alt="LG Electronics" src="img/logos/lg-electronics.png" style="height:28px"/></li><li><img alt="LG Energy Solution" src="img/logos/lg-energy-solution.png" style="height:28px"/></li><li><img alt="LG Household &amp; Health Care" src="img/logos/lg-hh.png" style="height:28px"/></li><li><img alt="NAVER" src="img/logos/naver-logo.png" style="height:19px"/></li><li><img alt="Mercedes-Benz" src="img/logos/mercedes-benz.png" style="height:34px"/></li></ul>
+<ul aria-hidden="true" class="lane"><li><img alt="" src="img/logos/lg.png" style="height:28px"/></li><li><img alt="" src="img/logos/lg-electronics.png" style="height:28px"/></li><li><img alt="" src="img/logos/lg-energy-solution.png" style="height:28px"/></li><li><img alt="" src="img/logos/lg-hh.png" style="height:28px"/></li><li><img alt="" src="img/logos/naver-logo.png" style="height:19px"/></li><li><img alt="" src="img/logos/mercedes-benz.png" style="height:34px"/></li></ul>
+</div>
+</div>
+</section>
+<style data-own="">.v-home{
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;max-width:840px;padding-bottom:80px}
+.col{display:flex;flex-direction:column;gap:40px}
+.col.drop{padding-top:0}
+.card{display:block}
+.thumb{position:relative;overflow:hidden;background:#ddd;display:flex;align-items:center;justify-content:center;text-align:center}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .t{position:relative;font:400 22px/1.35 var(--serif);color:#fff;padding:0 12%;text-wrap:balance}
+.g1{background:radial-gradient(120% 90% at 20% 15%,#F6B38B 0,transparent 55%),radial-gradient(90% 80% at 85% 80%,#C86A8F 0,transparent 60%),#E8704F}
+.g2{background:radial-gradient(100% 90% at 80% 10%,#F2A38A 0,transparent 55%),radial-gradient(90% 90% at 10% 90%,#8E5A8C 0,transparent 60%),#D9534A}
+.g3{background:radial-gradient(100% 90% at 15% 20%,#F4C48F 0,transparent 55%),radial-gradient(90% 90% at 90% 85%,#D9708A 0,transparent 60%),#E9894F}
+.g4{background:radial-gradient(100% 90% at 80% 20%,#F59A7C 0,transparent 55%),radial-gradient(90% 90% at 15% 85%,#B65E7C 0,transparent 60%),#E5604D}
+.r43{aspect-ratio:4/3}.r11{aspect-ratio:1/1}.r45{aspect-ratio:5/4}.r169{aspect-ratio:16/10}
+.cap{margin-top:10px;font-size:14px;line-height:1.4;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cap .cm{color:var(--muted);text-align:right;white-space:nowrap}
+.card:hover .thumb{filter:brightness(.97)}
+.card .thumb{transition:filter .2s}
+.note{font-size:13px;color:var(--muted);margin:0 0 56px;max-width:840px}
+@media(max-width:640px){.grid{grid-template-columns:1fr;gap:48px}.col{gap:48px}}
+}</style>
+<section aria-label="Work" id="work">
+<div class="grid">
+<div class="col">
+<a class="card" data-cursor="View project" href="#container-restaurant"><div class="thumb r43"><video aria-label="Container Restaurant app screens" autoplay="" loop="" muted="" playsinline="" poster="img/cover-poster.jpg" src="img/cover.mp4"></video></div>
+<div class="cap"><span class="cn" data-k="h8">Container Restaurant</span><span class="cm" data-k="h9">Self-initiated 2021–22</span></div></a>
+<a class="card" data-cursor="View project" href="#webos"><div class="thumb g1 r45" style="background:url(img/webos/cover.jpg) center 40%/cover"></div>
+<div class="cap"><span class="cn" data-k="h10">webOS Summit</span><span class="cm" data-k="h11">LG Electronics 2026</span></div></a>
+</div>
+<div class="col">
+<a class="card" data-cursor="View project" href="#ax-fair"><div class="thumb r11 axv"><video aria-label="Kiosk recommendation flow animation" autoplay="" loop="" muted="" playsinline="" poster="img/ax/kiosk-p.jpg" src="img/ax/kiosk.mp4"></video></div>
+<div class="cap"><span class="cn" data-k="h12">AX Fair</span><span class="cm" data-k="h13">LG Group 2025</span></div></a>
+</div>
+</div>
+</section>
+</main>
+</div>
+<style data-own="">.v-home{
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;padding:24px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;margin-left:max(224px,calc((100vw - 840px) / 2 - 16px));max-width:840px}
+.foot a:hover{color:var(--accent-ink)}
+@media(max-width:860px){.foot{margin-left:0}}
+.foot .built{margin-left:auto}
+}</style>
+<footer class="foot" id="chat">
+<a data-k="h14" href="mailto:soyhong.design@gmail.com">soyhong.design@gmail.com</a><a data-k="h15" href="https://www.linkedin.com/in/soyhong/">LinkedIn</a><span class="built" data-k="h16">Built with <a href="https://www.anthropic.com/claude-code" rel="noopener" target="_blank">Claude Code</a> · 2026</span>
+</footer>
+</div>
+</div>
+<div class="v-home" data-view="ai-coworkers" hidden="">
+<div class="page">
+<div class="bar">
+<a class="name" data-k="i17" href="#home">soy</a>
+<button aria-label="Toggle light and dark theme" class="theme" type="button">
+<svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-width="1.4" viewbox="0 0 24 24" width="24"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path></svg>
+</button>
+</div>
+<style data-own="">.v-home{
+.ai{padding:150px 0 96px;max-width:840px}
+.ai .kick{margin:0 0 16px;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.ai h1{margin:0}
+.ai h1 em{color:var(--accent-ink)}
+.ai .dek{margin:16px 0 0;color:var(--soft);font-size:16px;line-height:1.65}
+.ai .res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.ai .res div{background:var(--fg);color:var(--bg);border-radius:16px;padding:20px}
+.ai .res s{display:block;font-size:14px;line-height:1.2;opacity:.6;text-decoration-thickness:1px}
+.ai .res s i{font-style:normal;text-decoration:none;display:inline-block;margin-left:6px}
+.ai .res b{display:block;margin-top:8px;font:600 32px/1 var(--sans)}
+.ai .res span{display:block;margin-top:10px;font-size:14px;line-height:1.4;opacity:.75}
+.ai .lab{margin:72px 0 16px;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.ai .ai-tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ai .ai-tools li{background:var(--tile);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ai .ai-tools img{width:32px;height:32px;object-fit:contain;border-radius:8px}
+.ai .ai-tools b{font-size:15px;font-weight:600}
+.ai .ai-tools span{font-size:13px;line-height:1.45;color:var(--soft)}
+.ai .rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.ai .rules small{font-size:13px;color:var(--muted);margin-right:4px}
+.ai .rules span{font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--accent-ink)}
+.ai .cases{margin-top:96px;padding-top:40px;border-top:1px solid var(--line)}
+.ai .cases>.lab{margin:0}
+.ai .case{margin-top:56px}
+.ai .ch{display:flex;align-items:baseline;gap:10px}
+.ai .ch span{font-size:13px;color:var(--muted)}
+.ai h3{margin:0;font:400 22px/1.35 var(--serif)}
+.ai .cs{margin:4px 0 20px;font-size:14px;color:var(--soft)}
+.ai .st{display:flex;align-items:center;gap:8px;margin:12px 0 4px}
+.ai .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font:600 12px/24px var(--sans);text-align:center}
+.ai .n.s{width:18px;height:18px;font-size:11px;line-height:18px}
+.ai .st b{font-size:15px;font-weight:600;color:var(--fg)}
+.ai .lg{width:16px;height:16px;object-fit:contain;vertical-align:-3px;margin-right:4px}
+.ai .st .lg{margin:0}
+.ai .d{margin:0;font-size:13px;line-height:1.45;color:var(--soft)}
+.ai figure{margin:0;min-width:0}
+.ai figcaption{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;line-height:1.4;color:var(--muted)}
+.ai img.big,.ai img.wide,.ai img.fit,.ai img.strip,.ai .ai-ph,.ai img.cover{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff;box-sizing:border-box}
+.ai img.big{aspect-ratio:4/3;object-fit:cover;object-position:top left}
+.ai img.wide{aspect-ratio:16/9;object-fit:cover;object-position:top left}
+.ai img.fit{aspect-ratio:4/3;object-fit:contain}
+.ai img.strip{height:auto}
+.ai .ai-ph{aspect-ratio:16/10;object-fit:cover;border:0}
+.ai .ai-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:20px}
+.ai .rows{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.ai .row{display:grid;gap:12px;align-items:start;background:var(--tile);border-radius:16px;padding:16px}
+.ai .r1{grid-template-columns:240px minmax(0,1fr);align-items:center}
+.ai .r1 .st{margin:0 0 6px}
+.ai .role .st{margin:0 0 6px}
+.ai .r2{grid-template-columns:170px minmax(0,1fr) 20px minmax(0,1fr)}
+.ai .r2w{grid-template-columns:170px minmax(0,1.2fr) 20px minmax(0,1fr)}
+.ai .r3{grid-template-columns:170px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr)}
+.ai .role{align-self:center}
+.ai .role b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.ai .role>span{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--soft)}
+.ai .mid{align-self:center}
+.ai .ar{align-self:center;text-align:center;color:var(--accent);font-size:18px;font-weight:600}
+.ai .row .ar{padding-bottom:25px}
+.ai .flow3{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr);gap:8px;align-items:start}
+.ai .flow3 .ar{margin-top:80px;align-self:start}
+.ai .dooh{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1.25fr);gap:8px;align-items:stretch}
+.ai .dooh .ai-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ai .dooh .st{margin:0}
+.ai .dooh figcaption{display:flex;align-items:center;gap:2px}
+.ai .arr2,.ai .arr1{display:flex;flex-direction:column;justify-content:space-around;color:var(--accent);font-weight:600;text-align:center;padding-top:30px}
+.ai .arr1{justify-content:center}
+.ai .fill{flex:1;display:flex;flex-direction:column}
+.ai img.cover{flex:1;min-height:200px;object-fit:cover;object-position:left center;border:0}
+.ai .ai-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:13px}
+.ai .ai-chips span{padding:6px 12px;border-radius:999px}
+.ai .c-loop{background:var(--tint);color:var(--accent-ink)}
+.ai .c-res{background:var(--fg);color:var(--bg)}
+.ai{--tint:#FCE9E8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) & .ai{--tint:#3A2524}}
+:root[data-theme="dark"] & .ai{--tint:#3A2524}
+@media(max-width:860px){.ai{padding-top:56px}}
+@media(max-width:720px){
+  .ai h1{font-size:32px}
+  .ai .res{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ai .ai-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ai .ai-two,.ai .r1,.ai .r2,.ai .r2w,.ai .r3,.ai .flow3,.ai .dooh{grid-template-columns:minmax(0,1fr)}
+  .ai .ar,.ai .flow3 .ar{transform:rotate(90deg);margin:0 auto}
+  .ai .arr2,.ai .arr1{display:none}
+  .ai img.cover{min-height:0;aspect-ratio:3/2}
+}
+}</style>
+<div class="shell">
+<nav aria-label="Main" class="side">
+<a href="#home">Work</a>
+<a aria-current="page" href="#ai-coworkers">AI Coworkers</a>
+<a href="#about">About</a>
+</nav>
+<main class="ai">
+<h1 data-k="i18">I don’t just ask AI questions.<br/><em>I build it into the work.</em></h1>
+<p class="dek" data-k="i19">Repeatable AI workflows for a national campaign and a global partner summit, with me reviewing every output.</p>
+<div class="res">
+<div><s data-k="i20">48h deadline</s><b data-k="i21">30 min</b><span data-k="i22">Government report</span></div>
+<div><s data-k="i23">4 hours</s><b data-k="i24">10 min</b><span data-k="i25">Design request</span></div>
+<div><s data-k="i26">1 hour</s><b data-k="i27">2 min</b><span data-k="i28">Meeting notes</span></div>
+<div><s data-k="i29">~₩3M est. vendor cost</s><b data-k="i30">3 hours in-house</b><span data-k="i31">DOOH ad contents</span></div>
+</div>
+<p class="lab" data-k="i32">My AI toolkit</p>
+<ul class="ai-tools"><li><img alt="" src="img/tools/claude.svg"/><b data-k="i33">Claude</b><span data-k="i34">Project workspace: reports, trackers, emails</span></li><li><img alt="" src="img/tools/chatgpt.svg"/><b data-k="i35">ChatGPT</b><span data-k="i36">Custom GPTs: design, meeting notes, ad copy</span></li><li><img alt="" src="img/tools/higgsfield.svg"/><b data-k="i37">Higgsfield</b><span data-k="i38">Stills into 7-second video ads</span></li><li><img alt="" src="img/tools/clova.svg"/><b data-k="i39">Clova Note</b><span data-k="i40">Meeting recording to transcript</span></li></ul>
+<div class="rules"><small data-k="i41">How I keep it accurate</small><span data-k="i42">Ask before building</span><span data-k="i43">Never guess as fact</span><span data-k="i44">Shared rules + memory</span><span data-k="i45">I review every output</span></div>
+<section class="cases">
+<p class="lab" data-k="i46">Cases</p>
+<div class="case"><div class="ch"><span data-k="i47">01</span><h3 data-k="i48">A Claude workspace that runs like a team</h3></div><p class="cs" data-k="i49">Korea Grand Sale 2027 · one shared base, three role chats</p>
+<div class="ai-two">
+<div><img alt="Shared project rules" class="wide" loading="lazy" src="img/ai/01.jpg"/><div class="st"><span class="n" data-k="i50">1</span><img alt="" class="lg" src="img/tools/claude.svg"/><b data-k="i51">Rules + context</b></div><p class="d" data-k="i52">Brand rules, “never guess as fact,” fact sheet and decision log</p></div>
+<div><img alt="Claude skills set up for decks, trackers and mail" class="wide" loading="lazy" src="img/ai/03.jpg"/><div class="st"><span class="n" data-k="i53">2</span><img alt="" class="lg" src="img/tools/claude.svg"/><b data-k="i54">Google Drive + skills</b></div><p class="d" data-k="i55">Reads the live project folder; deck, tracker and mail skills</p></div>
+</div>
+<div class="st"><span class="n" data-k="i56">3</span><img alt="" class="lg" src="img/tools/claude.svg"/><b data-k="i57">Three managers, one shared base</b></div>
+<div class="rows">
+<div class="row r2"><div class="role"><b data-k="i58">Report Writer</b><span data-k="i59">4 scoping questions, then a 10-slide report in about 10 min</span></div><figure><img alt="Report Writer asks four scoping questions" class="big" loading="lazy" src="img/ai/05.jpg"/><figcaption data-k="i60">Request + scoping questions</figcaption></figure><span aria-hidden="true" class="ar" data-k="i61">→</span><figure><img alt="10-slide interim report draft" class="big" loading="lazy" src="img/ai/06.jpg"/><figcaption data-k="i62">10-slide interim report</figcaption></figure></div>
+<div class="row r2"><div class="role"><b data-k="i63">Welcome Center Manager</b><span data-k="i64">Applies pink-box client feedback and adds a change log to each slide</span></div><figure class="mid"><img alt="Instruction to apply pink-box feedback" class="strip" loading="lazy" src="img/ai/07.jpg"/><figcaption data-k="i65">Feedback instruction</figcaption></figure><span aria-hidden="true" class="ar" data-k="i66">→</span><figure><img alt="Updated welcome-center operations plan" class="big" loading="lazy" src="img/ai/08.jpg"/><figcaption data-k="i67">Updated operations plan</figcaption></figure></div>
+<div class="row r3"><div class="role"><b data-k="i68">Coupon &amp; Sponsorship Manager</b><span data-k="i69">Raw sign-ups into a weekly program summary and two emails</span></div><figure><img alt="Raw sign-up form responses, blurred" class="big" loading="lazy" src="img/ai/10.jpg"/><figcaption data-k="i70">Raw form responses</figcaption></figure><span aria-hidden="true" class="ar" data-k="i71">→</span><figure><img alt="Program summary by week" class="big" loading="lazy" src="img/ai/11.jpg"/><figcaption data-k="i72">Program summary</figcaption></figure><span aria-hidden="true" class="ar" data-k="i73">→</span><figure><img alt="Selection notice email draft" class="big" loading="lazy" src="img/ai/12.jpg"/><figcaption data-k="i74">Selection notice email</figcaption></figure></div>
+</div>
+<div class="ai-chips"><span class="c-loop" data-k="i75">My review: cut what the Ministry didn’t need; flagged a misfiled company for a full re-check</span><span class="c-res" data-k="i76">48h deadline → 30 min</span></div></div>
+<div class="case"><div class="ch"><span data-k="i77">02</span><h3 data-k="i78">Brand Designer GPT</h3></div><p class="cs" data-k="i79">Custom GPT with the campaign design guide</p>
+<div class="row r1"><div class="role"><div class="st"><span class="n" data-k="i80">1</span><img alt="" class="lg" src="img/tools/chatgpt.svg"/><b data-k="i81">Connect brand assets</b></div><span data-k="i82">Logo, key visual, objects, slogan, fonts</span></div><figure class="mid"><img alt="Message confirming access to the asset folder" class="strip" loading="lazy" src="img/ai/14.jpg"/><figcaption data-k="i83">GPT confirms it can read the asset folder</figcaption></figure></div>
+<div class="rows">
+<div class="row r2w"><div class="role"><b data-k="i84">Balloon</b><span data-k="i85">Exact background color, Pantone for logo, QR and text, white outline</span></div><figure class="mid"><img alt="Balloon request with color specs" class="strip" loading="lazy" src="img/ai/17.jpg"/><figcaption data-k="i86"><span class="n s">2</span>Request with specs</figcaption></figure><span aria-hidden="true" class="ar" data-k="i87">→</span><figure><img alt="Heart balloon front and back" class="fit" loading="lazy" src="img/ai/18.jpg"/><figcaption data-k="i88"><span class="n s">3</span>Front and back</figcaption></figure></div>
+<div class="row r2w"><div class="role"><b data-k="i89">Promotion guide poster</b><span data-k="i90">This year’s assets, last year’s poster as reference</span></div><figure class="mid"><img alt="Poster request with last year as reference" class="strip" loading="lazy" src="img/ai/15.jpg"/><figcaption data-k="i91"><span class="n s">2</span>Request with reference</figcaption></figure><span aria-hidden="true" class="ar" data-k="i92">→</span><figure><img alt="Promotion guide poster" class="fit" loading="lazy" src="img/ai/16.jpg"/><figcaption data-k="i93"><span class="n s">3</span>Guide poster</figcaption></figure></div>
+</div>
+<div class="ai-chips"><span class="c-loop" data-k="i94">My review: set exact color specs; checked every output against the brand guide</span><span class="c-res" data-k="i95">4h → 10 min per request</span></div></div>
+<div class="case"><div class="ch"><span data-k="i96">03</span><h3 data-k="i97">Meeting Notes Bot</h3></div><p class="cs" data-k="i98">Clova Note + a GPT set up with our Word template</p>
+<div class="flow3">
+<div><img alt="Clova Note transcript of a meeting" class="big" loading="lazy" src="img/ai/c1.jpg"/><div class="st"><span class="n" data-k="i99">1</span><img alt="" class="lg" src="img/tools/clova.svg"/><b data-k="i100">Record + transcribe</b></div></div><span aria-hidden="true" class="ar" data-k="i101">→</span>
+<div><img alt="Download transcript menu" class="big" loading="lazy" src="img/ai/c2.jpg"/><div class="st"><span class="n" data-k="i102">2</span><img alt="" class="lg" src="img/tools/clova.svg"/><b data-k="i103">Export .txt</b></div></div><span aria-hidden="true" class="ar" data-k="i104">→</span>
+<div><img alt="GPT turns the transcript into meeting notes" class="big" loading="lazy" src="img/ai/19.jpg"/><div class="st"><span class="n" data-k="i105">3</span><img alt="" class="lg" src="img/tools/chatgpt.svg"/><b data-k="i106">Format with GPT</b></div><p class="d" data-k="i107">Our Word template; action items split into confirmed / needs review</p></div>
+</div>
+<div class="ai-chips"><span class="c-res" data-k="i108">1h → 2 min per meeting</span></div></div>
+<div class="case"><div class="ch"><span data-k="i109">04</span><h3 data-k="i110">DOOH ads for webOS Summit 2026</h3></div><p class="cs" data-k="i111">Retail-style “Beyond the Home” exhibition zone</p>
+<div class="dooh">
+<div class="ai-col"><div class="st"><span class="n" data-k="i112">1</span><img alt="" class="lg" src="img/tools/stock.png"/><b data-k="i113">Buy licensed stock</b></div><figure><img alt="Stock photo of cup noodles" class="ai-ph" loading="lazy" src="img/ai/20.jpg"/><figcaption data-k="i114">Cup noodles</figcaption></figure><figure><img alt="Stock photo of juice bottles" class="ai-ph" loading="lazy" src="img/ai/22.jpg"/><figcaption data-k="i115">Juice bottles</figcaption></figure></div>
+<div aria-hidden="true" class="arr2"><span data-k="i116">→</span><span data-k="i117">→</span></div>
+<div class="ai-col"><div class="st"><span class="n" data-k="i118">2</span><b data-k="i119">Make the ad</b></div><figure><img alt="GPT image ad for cup noodles" class="ai-ph" loading="lazy" src="img/ai/21.jpg"/><figcaption data-k="i120"><img alt="" class="lg" src="img/tools/chatgpt.svg"/>GPT · image ad</figcaption></figure><figure><video aria-label="Higgsfield video ad for juice" autoplay="" class="ai-ph" loop="" muted="" playsinline="" poster="img/ai/24p.jpg" src="img/ai/24.mp4"></video><figcaption data-k="i121"><img alt="" class="lg" src="img/tools/higgsfield.svg"/>Higgsfield · 7-sec video</figcaption></figure></div>
+<div aria-hidden="true" class="arr1"><span data-k="i122">→</span></div>
+<div class="ai-col"><div class="st"><span class="n" data-k="i123">3</span><b data-k="i124">On screen</b></div><figure class="fill"><img alt="The DOOH zone at webOS Summit 2026" class="cover" loading="lazy" src="img/ai/25.jpg"/><figcaption data-k="i125">Both ads ran in the DOOH zone</figcaption></figure></div>
+</div>
+<div class="ai-chips"><span class="c-loop" data-k="i126">My review: checked the English copy and the exhibition’s tone</span><span class="c-res" data-k="i127">3 image + 3 video ads · 3 hours · ~₩3M in estimated vendor cost</span></div></div>
+</section>
+</main>
+</div>
+<footer class="foot">
+<a data-k="i128" href="mailto:soyhong.design@gmail.com">soyhong.design@gmail.com</a><a data-k="i129" href="https://www.linkedin.com/in/soyhong/">LinkedIn</a><span class="built" data-k="i130">Built with <a href="https://www.anthropic.com/claude-code" rel="noopener" target="_blank">Claude Code</a> · 2026</span>
+</footer>
+</div>
+</div>
+<div class="v-home" data-view="about" hidden="">
+<div class="page">
+<div class="bar">
+<a class="name" data-k="a131" href="#home">soy</a>
+<button aria-label="Toggle light and dark theme" class="theme" type="button">
+<svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-width="1.4" viewbox="0 0 24 24" width="24"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path></svg>
+</button>
+</div>
+<style data-own="">.v-home{
+.about{padding-top:150px;max-width:840px;padding-bottom:80px}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.b{background:var(--tile);border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-width:0}
+.b.w2{grid-column:span 2}
+.b h2{font:500 18px/1.3 var(--sans);margin:0 0 8px;letter-spacing:-.005em}
+.b .d{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.chips span{font:500 14px/1 var(--sans);padding:11px 15px;border-radius:999px;background:var(--pill)}
+.intro p{margin:0;font:400 22px/1.35 var(--serif);letter-spacing:-.012em;text-wrap:pretty}
+.pills{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pills li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:var(--pill);font-size:14px;line-height:1.3}
+.pills svg{flex:none;width:18px;height:18px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0}
+.tools li{list-style:none;aspect-ratio:1;border-radius:16px;background:var(--pill);display:flex;align-items:center;justify-content:center}
+.tools img{width:46%;height:46%;object-fit:contain}
+.tools ul{display:contents}
+.career{list-style:none;margin:0;padding:0}
+.career li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.career li:first-child{border-top:0;padding-top:4px}
+.career b{font-weight:500;font-size:16px}
+.career .r{color:var(--fg);opacity:.85;font-size:14px}
+.career .y{grid-row:1;grid-column:2;color:var(--muted);font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.career .c{grid-column:1 / -1;color:var(--muted);font-size:14px}
+.board-wrap{margin-top:96px}
+.board-wrap h2{font:400 30px/1.2 var(--serif);margin:0 0 6px;letter-spacing:-.01em}
+.board-wrap .sub{margin:0 0 20px;color:var(--muted);font-size:14px}
+.brw{--chrome:#ECEAE8;border-radius:18px;background:var(--chrome);box-shadow:0 30px 60px -36px rgba(30,25,20,.35),0 0 0 1px var(--line)}
+.brw-bar{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.brw-dots{display:flex;gap:7px;margin-right:6px}.brw-dots i{width:12px;height:12px;border-radius:50%}
+.brw-dots i:nth-child(1){background:#FF5F57}.brw-dots i:nth-child(2){background:#FEBC2E}.brw-dots i:nth-child(3){background:#28C840}
+.brw-pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:32px;min-width:36px;padding:0 10px;border-radius:999px;background:var(--pill);color:var(--soft);font-size:14px;flex:none}
+.brw-url{flex:1;display:flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;background:var(--pill);color:var(--fg);font-size:14px;min-width:0}
+.brw-url svg{flex:none;color:var(--muted)}
+.brw-q{white-space:nowrap;overflow:hidden}
+.brw-caret{width:1.5px;height:16px;background:var(--accent);animation:caret 1s steps(1) infinite;flex:none;margin-left:-6px}
+
+.brw .board{border-radius:0 0 18px 18px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) & .brw{--chrome:#23211F}}
+:root[data-theme="dark"] & .brw{--chrome:#23211F}
+.board{position:relative;height:640px;border-radius:20px;overflow:hidden;background-color:var(--tile);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.it{position:absolute;transform:rotate(var(--r,0deg));transition:transform .25s}
+.it:hover{transform:rotate(0deg) translateY(-3px)}
+.pol{width:200px;padding:12px 12px 16px;background:#fff;border-radius:6px;box-shadow:0 14px 30px -14px rgba(30,25,20,.35),0 1px 2px rgba(0,0,0,.06)}
+.pol .ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:3px}
+.pol .ph{aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:linear-gradient(135deg,#E9E5E1,#D8D3CE);display:flex;align-items:center;justify-content:center;color:#8A8F96;font-size:13px}
+.pol p{margin:12px 0 0;text-align:center;font:400 16px/1.2 var(--serif);color:#2A2E35;letter-spacing:.02em}
+.note{width:240px;padding:18px 20px;background:#fff;border-radius:12px;box-shadow:0 14px 30px -14px rgba(30,25,20,.3),0 1px 2px rgba(0,0,0,.06);color:#2A2E35}
+.note small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8A8F96;margin-bottom:12px}
+.note ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.note li{font-size:12px;padding:5px 11px;border:1px solid #E3E1DF;border-radius:999px}
+.olink{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 12px 24px -12px rgba(192,52,46,.6)}
+.olink .ol-ic{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.22)}
+.olink .ol-ar{transition:transform .2s}.olink:hover .ol-ar{transform:translate(2px,-2px)}
+.olink:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ow-set{position:absolute;width:0;height:0}
+.ow-fan{position:absolute;left:0;top:0;width:0}
+.ow-ph{position:absolute;left:-56px;top:0;width:112px;aspect-ratio:4/5;margin:0;cursor:pointer;outline:0;transform-origin:50% 100%;
+  transform:translateX(var(--x)) translateY(var(--y)) rotate(var(--rr));transition:transform .45s cubic-bezier(.3,1.3,.5,1);z-index:var(--z)}
+.ow-ph .im{position:absolute;inset:0;border-radius:10px;overflow:hidden;border:3px solid #fff;background:linear-gradient(135deg,#ECE8E4,#D9D4CF);
+  box-shadow:0 12px 24px -12px rgba(30,25,20,.5);display:flex;align-items:center;justify-content:center;color:#8A8F96;font-size:12px}
+.ow-ph img,.ow-ph video{width:100%;height:100%;object-fit:cover;display:block}
+.ow-ph:nth-child(1){--x:-120px;--y:20px;--rr:-12deg;--z:1}.ow-ph:nth-child(2){--x:-40px;--y:4px;--rr:-4deg;--z:2}
+.ow-ph:nth-child(3){--x:40px;--y:4px;--rr:4deg;--z:3}.ow-ph:nth-child(4){--x:120px;--y:20px;--rr:12deg;--z:4}
+.ow-ph:hover,.ow-ph:focus-visible,.ow-ph.on{--y:-10px;--rr:0deg;--z:9;transform:translateX(var(--x)) translateY(var(--y)) scale(1.1)}
+.ow-ph figcaption{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,6px);padding:7px 12px;border-radius:999px;background:var(--accent);color:#fff;
+  font-size:13px;line-height:1.2;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;box-shadow:0 8px 18px -8px rgba(192,52,46,.6)}
+.ow-ph figcaption::after{content:"";position:absolute;left:18px;top:100%;border:6px solid transparent;border-top-color:var(--accent);border-left-width:0}
+.ow-ph:hover figcaption,.ow-ph:focus-visible figcaption,.ow-ph.on figcaption{opacity:1;transform:translate(-50%,0)}
+:root.editing & .ow-ph figcaption{opacity:1;pointer-events:auto}
+
+@media(max-width:860px){.board{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;padding:28px 16px 32px;justify-items:center}.it{position:static}.olink{grid-column:1 / -1;order:4;justify-self:center}.pol,.note{width:100%;max-width:220px}.ow-set{position:relative;left:auto!important;top:auto!important;width:100%;height:170px;grid-column:1 / -1;order:3}.ow-fan{left:50%;top:18px}.pol,.note{align-self:start;transform:none!important}.olink{transform:none!important}.brw-pill.nv{display:none}.ow-ph{width:92px;left:-46px}.ow-ph:nth-child(1){--x:-96px}.ow-ph:nth-child(2){--x:-32px}.ow-ph:nth-child(3){--x:32px}.ow-ph:nth-child(4){--x:96px}}
+@media(max-width:1000px){.bento{grid-template-columns:1fr 1fr}.b.w2{grid-column:span 2}}
+@media(max-width:860px){.about{padding-top:56px}}
+@media(max-width:640px){.b{justify-content:flex-start;gap:24px}.ow-ph{width:84px;left:-42px}.ow-ph:nth-child(1){--x:-88px}.ow-ph:nth-child(2){--x:-30px}.ow-ph:nth-child(3){--x:30px}.ow-ph:nth-child(4){--x:88px}.bento{grid-template-columns:1fr}.b.w2{grid-column:auto}.career li{grid-template-columns:1fr}.career .y{grid-row:auto;grid-column:auto;text-align:left}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) & .mono{filter:invert(1)}}
+:root[data-theme="dark"] & .mono{filter:invert(1)}
+}@keyframes caret{50%{opacity:0}}</style>
+<div class="shell">
+<nav aria-label="Main" class="side">
+<a href="#home">Work</a>
+<a href="#ai-coworkers">AI Coworkers</a>
+<a aria-current="page" href="#about">About</a>
+</nav>
+<main class="about">
+<div class="bento">
+<section aria-label="About me" class="b w2 intro">
+<div></div>
+<div>
+<div class="chips"><span data-k="a132">12 projects</span><span data-k="a133">4+ years of experience</span></div>
+<p data-k="a134">Soy is an experience designer who turns how people actually behave into exhibitions, conferences, and campaigns.</p>
+</div>
+</section>
+<section aria-label="What I stand for" class="b">
+<ul class="pills">
+<li data-k="a135"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" viewbox="0 0 24 24"><circle cx="8" cy="9" r="3"></circle><circle cx="16.5" cy="9.5" r="2.5"></circle><path d="M2.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M14 15c.8-.4 1.6-.5 2.5-.5 2.3 0 4 1.3 4.5 4"></path></svg>Team-oriented</li>
+<li data-k="a136"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M3 7h12M12 4l3 3-3 3M21 17H9M12 14l-3 3 3 3"></path></svg>Efficient process</li>
+<li data-k="a137"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle></svg>Simple but effective</li>
+<li data-k="a138"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></svg>Curious about why and how</li>
+<li data-k="a139"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" viewbox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"></circle><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M8.5 21l3.5-6.5 3.5 6.5"></path></svg>Access for all</li>
+<li data-k="a140"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M3 10c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"></path></svg>Calm under pressure</li>
+</ul>
+<div><h2 data-k="a141">What I stand for</h2><p class="d" data-k="a142">Good experiences start with how people really act.</p></div>
+</section>
+<section aria-label="Tools I use daily" class="b">
+<ul class="tools">
+<li title="PowerPoint"><img alt="PowerPoint" src="img/tools/powerpoint.svg"/></li>
+<li title="Excel"><img alt="Excel" src="img/tools/excel.svg"/></li>
+<li title="Photoshop"><img alt="Photoshop" src="img/tools/photoshop.svg"/></li>
+<li title="Lightroom"><img alt="Lightroom" src="img/tools/lightroom.svg"/></li>
+<li title="Illustrator"><img alt="Illustrator" src="img/tools/illustrator.svg"/></li>
+<li title="Premiere Pro"><img alt="Premiere Pro" src="img/tools/premiere.svg"/></li>
+<li title="Figma"><img alt="Figma" src="img/tools/figma.svg"/></li>
+<li title="Notion"><img alt="Notion" class="mono" src="img/tools/notion.svg"/></li>
+<li title="Claude"><img alt="Claude" src="img/tools/claude.svg"/></li>
+<li title="ChatGPT"><img alt="ChatGPT" class="mono" src="img/tools/chatgpt.svg"/></li>
+<li title="Higgsfield"><img alt="Higgsfield" src="img/tools/higgsfield.svg"/></li>
+</ul>
+<div><h2 data-k="a143">Tools I use daily</h2><p class="d" data-k="a144">From planning decks and data to photos, video, and AI.</p></div>
+</section>
+<section aria-label="Career path" class="b w2">
+<div><h2 data-k="a145">Career path</h2></div>
+<ul class="career">
+<li><b data-k="a146">HSAD (LG’s marketing agency)</b><span class="y" data-k="a147">Seoul · 2024 – Now</span><span class="r" data-k="a148">Global Event Planner</span><span class="c" data-k="a149">Clients: Visit Korea Committee, LG Group, LG Electronics, LG Energy Solution, LG Household &amp; Health, NAVER, Mercedes-Benz Korea</span></li>
+<li><b data-k="a150">The Estée Lauder Companies Korea</b><span class="y" data-k="a151">Seoul · 2023</span><span class="r" data-k="a152">Campaign Intern, Breast Cancer Campaign</span><span class="c" data-k="a153">Partners: Samsung Electronics, Hyundai Department Store</span></li>
+<li><b data-k="a154">Lighthouse Guild</b><span class="y" data-k="a155">New York · 2022 – 23</span><span class="r" data-k="a156">Program Intern</span></li>
+<li><b data-k="a157">Hyundai Motor Group</b><span class="y" data-k="a158">Seoul · 2021</span><span class="r" data-k="a159">Corporate Culture Innovation Intern</span></li>
+<li><b data-k="a160">Korea University</b><span class="y" data-k="a161">2017 – 22</span><span class="r" data-k="a162">BA, Spanish Language &amp; Literature; BA, Fashion Design &amp; Merchandising</span></li>
+</ul>
+</section>
+</div>
+<section aria-label="Outside of work" class="board-wrap">
+<div class="brw">
+<div class="brw-bar"><span aria-hidden="true" class="brw-dots"><i></i><i></i><i></i></span><span aria-hidden="true" class="brw-pill"><svg fill="none" height="14" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 14" width="16"><rect height="12" rx="3" width="14" x="1" y="1"></rect><path d="M6 1v12M3 4h1.5M3 6.5h1.5"></path></svg></span><span aria-hidden="true" class="brw-pill nv" data-k="a163">‹  ›</span>
+<div class="brw-url"><svg fill="none" height="14" stroke="currentColor" stroke-width="1.6" viewbox="0 0 14 14" width="14"><circle cx="6" cy="6" r="4.5"></circle><path d="M9.5 9.5L13 13"></path></svg><span class="brw-q" data-k="a164">Outside of work</span><span aria-hidden="true" class="brw-caret"></span></div></div>
+<div class="board">
+<figure class="it pol" data-cursor="Hi, I’m Soy" style="left:4%;top:6%;--r:-4deg"><div class="ph"><img alt="Soy Hong" src="img/me/profile2.jpg"/></div><p data-k="a165">Soy · Seoul</p></figure>
+<div class="it ow-set" style="left:68%;top:12%;--r:0deg"><div class="ow-fan"><figure class="ow-ph" tabindex="0"><div class="im"><img alt="At an immersive exhibition" loading="lazy" src="img/me/work.jpg"/></div><figcaption data-k="a166">At work</figcaption></figure><figure class="ow-ph" tabindex="0"><div class="im"><img alt="Mentoring session at Job Festival 2024" loading="lazy" src="img/me/jobfest.jpg"/></div><figcaption data-k="a167">Mentor mode on</figcaption></figure><figure class="ow-ph" tabindex="0"><div class="im"><img alt="Career mentoring with Korea University students" loading="lazy" src="img/me/ku.jpg"/></div><figcaption data-k="a168">Back at my alma mater</figcaption></figure><figure class="ow-ph" tabindex="0"><div class="im"><img alt="Two cats napping" loading="lazy" src="img/me/cat.jpg"/></div><figcaption data-k="a169">Cat person</figcaption></figure></div></div>
+<div class="it note" style="left:66%;top:64%;--r:2deg"><small data-k="a170">Interests</small><ul><li data-k="a171">CrossFit</li><li data-k="a172">Hiking</li><li data-k="a173">Camping</li><li data-k="a174">Mentoring</li><li data-k="a175">Diving</li><li data-k="a176">Travel</li></ul></div>
+<a class="it olink" data-cursor="Open" data-k="a177" href="https://litt.ly/soy_hong" rel="noopener" style="left:70%;top:49%;--r:-3deg" target="_blank"><span aria-hidden="true" class="ol-ic"><svg fill="none" height="16" stroke="currentColor" stroke-width="1.6" viewbox="0 0 16 16" width="16"><rect height="10" rx="2" width="13" x="1.5" y="3"></rect><circle cx="8" cy="8" r="2.6"></circle><path d="M5 3l1-1.5h4L11 3"></path></svg></span>My photo works<span aria-hidden="true" class="ol-ar">↗</span></a>
+<div class="it ow-set" style="left:31%;top:60%;--r:0deg"><div class="ow-fan"><figure class="ow-ph" tabindex="0"><div class="im"><img alt="Hiking by a glacial lake" loading="lazy" src="img/me/hike.jpg"/></div><figcaption data-k="a178">Hiking to 3,920 m</figcaption></figure><figure class="ow-ph" tabindex="0"><div class="im"><video aria-label="Waving with fellow pilgrims in Santiago" autoplay="" loop="" muted="" playsinline="" poster="img/me/camino.jpg" src="img/me/camino.mp4"></video></div><figcaption data-k="a179">Buen camino!</figcaption></figure><figure class="ow-ph" tabindex="0"><div class="im"><img alt="Sitting by a river in Yosemite" loading="lazy" src="img/me/nature.jpg"/></div><figcaption data-k="a180">Love nature</figcaption></figure><figure class="ow-ph" tabindex="0"><div class="im"><img alt="On stage at HYROX Champions" loading="lazy" src="img/me/dopamine.jpg"/></div><figcaption data-k="a181">My dopamine</figcaption></figure></div></div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<footer class="foot">
+<a data-k="a182" href="mailto:soyhong.design@gmail.com">soyhong.design@gmail.com</a><a data-k="a183" href="https://www.linkedin.com/in/soyhong/">LinkedIn</a><span class="built" data-k="a184">Built with <a href="https://www.anthropic.com/claude-code" rel="noopener" target="_blank">Claude Code</a> · 2026</span>
+</footer>
+</div>
+</div>
+<div class="v-cs" data-view="container-restaurant" hidden="">
+<style data-own="">.v-cs{
+.crumb{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 18px);left:max(18px,env(safe-area-inset-left,0px));font-size:14px;color:var(--muted);padding:6px 12px 6px 6px;border-radius:999px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px)}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--ink)}
+.head{padding-block:96px 32px}
+.kicker{display:inline-flex;gap:8px;align-items:center;font:600 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--green-ink)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+h1{font:400 40px/1.15 var(--serif);letter-spacing:-.018em;margin:16px 0 16px}
+.dek{font-size:16px;line-height:1.65;margin:0;color:var(--soft);max-width:none}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.meta dt{font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.meta dd{margin:0;font-size:14px;line-height:1.45}
+.meta dd span{display:block;color:var(--muted);font-size:14px}
+@media(max-width:720px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cover{border-radius:20px;overflow:hidden;background:var(--mint);aspect-ratio:16/10}
+.cover video{width:100%;height:100%;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border-radius:16px;padding:16px}
+.stat b{display:block;font:600 32px/1 var(--sans);letter-spacing:-.02em;color:var(--green-ink);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:6px;font-size:14px;color:var(--soft);line-height:1.35}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.toc a{font-size:14px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.toc a:hover{border-color:var(--green);color:var(--green-ink)}
+}</style>
+<style data-own="">.v-cs{
+.side{display:none}
+@media(min-width:1180px){
+  .col,.wide{margin-left:max(224px,calc((100vw - 840px) / 2 - 16px));margin-right:auto;max-width:840px}
+  .side{display:block;position:fixed;left:max(24px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 330px);width:200px;z-index:5}
+  .toc{display:none}
+}
+.side ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.side a{position:relative;display:block;text-decoration:none;color:var(--muted);font-size:14px;line-height:1.5;padding:0;transition:color .15s}
+.side a:hover{color:var(--ink)}
+.side a.sub{padding-left:18px;font-size:16px}
+.side li.gap{margin-top:12px}
+.side a.on{color:var(--green-ink)}
+.side a.on::before{content:"";position:absolute;left:-14px;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--green)}
+.side a.sub.on::before{left:2px}
+.crumb a.back{color:var(--muted)}
+.crumb b{font-weight:400;color:var(--ink)}
+}</style>
+<nav aria-label="On this page" class="side"><ol>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#research">Research</a></li>
+<li><a href="#ideation">Ideation</a></li>
+<li><a href="#design">Design</a></li>
+<li><a href="#outcome">Outcome</a></li>
+<li><a href="#reflection">Reflection</a></li>
+</ol></nav>
+<div class="crumb"><a class="back" data-k="c185" href="#home">← Work</a> <span aria-hidden="true" data-k="c186">/</span> <b data-k="c187">Container Restaurant</b></div>
+<header class="col head">
+<span class="kicker" data-k="c188">Self-initiated · 2021–22</span>
+<h1 data-k="c189">Mapping the restaurants that welcome your own container for takeout</h1>
+<p class="dek" data-k="c190">A community app where people share bring-your-own-container (BYOC) takeout and find BYOC-friendly restaurants on a map, built to help them get past the fear of asking.</p>
+<dl class="meta">
+<div><dt data-k="c191">Role</dt><dd data-k="c192">Founder &amp; Product Designer<span>Team lead</span></dd></div>
+<div><dt data-k="c193">Timeline</dt><dd data-k="c194">Mar 2021 – May 2022</dd></div>
+<div><dt data-k="c195">Team</dt><dd data-k="c196">10 people<span>2 planners, 1 designer, 6 developers</span></dd></div>
+<div><dt data-k="c197">Platform</dt><dd data-k="c198">iOS</dd></div>
+</dl>
+</header>
+<div class="wide">
+<div class="cover"><video aria-label="App screens: the map, store details, posting form, and the character that levels up" autoplay="" loop="" muted="" playsinline="" poster="img/cover-poster.jpg" src="img/cover.mp4"></video></div>
+<div class="stats">
+<div class="stat"><b data-k="c199">568</b><span data-k="c200">survey responses</span></div>
+<div class="stat"><b data-k="c201">4</b><span data-k="c202">video interviews</span></div>
+<div class="stat"><b data-k="c203">100+</b><span data-k="c204">posts from users nationwide in 2 months</span></div>
+<div class="stat"><b data-k="c205">$2,200</b><span data-k="c206">grant from a Korean green foundation</span></div>
+</div>
+<nav aria-label="Sections" class="toc">
+<a href="#overview">Overview</a><a href="#research">Research</a><a href="#ideation">Ideation</a><a href="#design">Design</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a>
+</nav>
+</div>
+<style data-own="">.v-cs{
+section{padding-block:88px 0}
+section.sec{padding-block:40px 0;margin-top:96px;border-top:1px solid var(--line)}
+.lab{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--green-ink);margin:0 0 14px}
+h2{font:400 30px/1.2 var(--serif);letter-spacing:-.015em;margin:0 0 16px}
+h2 em{font-style:italic;color:var(--green-ink)}
+.lede{font-size:16px;line-height:1.65;margin:0 0 8px;max-width:none}
+.lede+.lede{margin-top:12px}
+figure{margin:40px auto 0}
+figure.wide,figure.col{margin-top:40px}
+figure img{width:100%;border-radius:20px;background:#fff}
+figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+.quote{margin:40px 0 0;padding:24px;background:var(--card);border-radius:16px;font:400 22px/1.4 var(--serif);letter-spacing:-.005em}
+.quote cite{display:block;margin-top:14px;font:500 14px var(--sans);color:var(--muted);font-style:normal}
+.ask{margin:40px 0 0;padding:24px;border-radius:16px;background:var(--mint);font:400 22px/1.35 var(--serif);color:var(--ink)}
+.ask small{display:block;font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--green-ink);margin-bottom:8px}
+}</style>
+<main>
+<section class="col sec" id="overview">
+<p class="lab" data-k="c207">Overview</p>
+<h2 data-k="c208">Viewers cheered each other on. I wanted that support to <em>grow</em>.</h2>
+<p class="lede" data-k="c209">I ran a zero-waste YouTube channel with <strong>8,000 subscribers</strong>. My BYOC videos inspired many viewers to try, and in the comments they shared tips and cheered one another on. But viewers lived all over the country, and their support stayed inside my comments. I wanted them to see each other’s practice and inspire one another directly.</p>
+<div class="chat"><div class="msg"><span class="who" data-k="c210">A YouTube viewer · comment on my video</span><div class="row"><span aria-hidden="true" class="av" data-k="c211">🥹</span><p class="bub" data-k="c212">“I was afraid restaurants would turn me away, but your video gave me the courage to use reusable containers today!”</p></div></div></div>
+<p class="ask" data-k="c213"><small>The question that guided me</small>How might I turn one creator’s influence into a community where users inspire each other?</p>
+</section>
+<figure class="wide"><img alt="Viewer comments from the zero-waste YouTube channel, translated into English" height="1077" loading="lazy" src="img/comments.jpg" width="1800"/><figcaption data-k="c214">Viewers swapped tips and cheered each other on in the comments.</figcaption></figure>
+<style data-own="">.v-cs{
+.fpan{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px 28px;align-items:end;margin-top:40px}
+.fpan .panel{border-radius:16px;position:relative;background:var(--card);border-radius:14px;padding:48px 28px 0;overflow:hidden}
+.fpan .panel span{position:absolute;top:16px;left:20px;font:500 14px var(--sans);color:var(--muted)}
+.fpan video{width:100%;aspect-ratio:6/5;border-radius:16px 16px 0 0;object-fit:cover;background:var(--mint)}
+.fpan h3{font:500 18px/1.3 var(--sans);margin:0 0 10px;letter-spacing:-.01em}
+.fpan h3 b{color:var(--green-ink);font-weight:600}
+.fpan p{margin:0;font-size:16px;line-height:1.65;color:var(--soft)}
+.fpan:first-of-type{margin-top:40px}
+@media(max-width:820px){.fpan{grid-template-columns:1fr;gap:20px}.fpan .panel{border-radius:16px;padding:56px 16px 0}}
+}</style>
+<section class="col" id="app" style="padding-top:72px">
+<p class="lab" data-k="c215">The app</p>
+<h2 data-k="c216">Container Restaurant: find a BYOC-friendly restaurant, then share how it went.</h2>
+</section>
+<div class="wide">
+<div class="fpan">
+<div class="panel"><span data-k="c217">Find</span><video aria-label="Map of restaurants that accepted containers" autoplay="" loop="" muted="" playsinline="" poster="img/find-poster.jpg" src="img/find.mp4"></video></div>
+<div><h3 data-k="c218"><b>Find</b> restaurants others tried first</h3><p data-k="c219">A map of places that filled someone’s container, all within a 15-minute walk.</p></div>
+</div>
+<div class="fpan">
+<div class="panel"><span data-k="c220">Learn</span><video aria-label="Tip banner opening a how-to guide, and container info on a post" autoplay="" loop="" muted="" playsinline="" poster="img/learn-poster.jpg" src="img/learn.mp4"></video></div>
+<div><h3 data-k="c221"><b>Learn</b> what to bring</h3><p data-k="c222">A Home banner opens step-by-step tips, and every post shows which container fit which dish.</p></div>
+</div>
+<div class="fpan">
+<div class="panel"><span data-k="c223">Share</span><video aria-label="Posting form with difficulty rating and owner-welcomed mark, shown on the store page" autoplay="" loop="" muted="" playsinline="" poster="img/share-poster.jpg" src="img/share.mp4"></video></div>
+<div><h3 data-k="c224"><b>Share</b> how it went</h3><p data-k="c225">Rate the difficulty and mark if the owner welcomed you. The store earns a badge others can see.</p></div>
+</div>
+<div class="fpan">
+<div class="panel"><span data-k="c226">Connect</span><video aria-label="My count and everyone's count, the Hall of Fame, and comments" autoplay="" loop="" muted="" playsinline="" poster="img/community-poster.jpg" src="img/community.mp4"></video></div>
+<div><h3 data-k="c227"><b>Connect</b> with others doing it</h3><p data-k="c228">See your count next to everyone’s, meet top writers in the Hall of Fame, and talk in comments.</p></div>
+</div>
+<div class="fpan">
+<div class="panel"><span data-k="c229">Grow</span><video aria-label="Random cheer messages and a character that levels up" autoplay="" loop="" muted="" playsinline="" poster="img/grow-poster.jpg" src="img/grow.mp4"></video></div>
+<div><h3 data-k="c230"><b>Grow</b> with every post</h3><p data-k="c231">A new cheer on every refresh, and a character that levels up from a bowl to a pot.</p></div>
+</div>
+</div>
+<style data-own="">.v-cs{
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.big div{background:var(--card);border-radius:16px;padding:24px}
+.big b{display:block;font:600 32px/1 var(--sans);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.big .hot b{color:var(--green-ink)}
+.big span{display:block;margin-top:10px;font-size:14px;line-height:1.5;color:var(--soft)}
+@media(max-width:640px){.big{grid-template-columns:1fr}}
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px}
+.ins div{border-radius:16px;padding:24px;background:var(--ink);color:var(--bg)}
+.ins small{display:block;font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:12px}
+.ins b{display:block;font:400 22px/1.35 var(--serif);letter-spacing:-.005em;margin-bottom:8px}
+.ins span{font-size:16px;opacity:.8;line-height:1.65;display:block}
+@media(max-width:640px){.ins{grid-template-columns:1fr}}
+}</style>
+<section class="col sec" id="research">
+<p class="lab" data-k="c232">Research</p>
+<h2 data-k="c233">People weren’t unmotivated. <em>They were afraid.</em></h2>
+<p class="lede" data-k="c234">I surveyed my subscribers to test the assumptions I had drawn from comments.</p>
+<div class="big">
+<div><b data-k="c235">568</b><span data-k="c236">responses to a Google Forms survey</span></div>
+<div class="hot"><b data-k="c237">48%</b><span data-k="c238">feared being <mark>turned away</mark> by a restaurant</span></div>
+<div><b data-k="c239">28%</b><span data-k="c240">did it for <mark>pride</mark>, almost as many as for less waste (30%)</span></div>
+</div>
+</section>
+<figure class="wide"><img alt="Survey overview, main questions, and the five shared needs" height="1247" loading="lazy" src="img/survey.jpg" width="1800"/><figcaption data-k="c241">Survey overview, main questions, and the five needs the answers pointed to.</figcaption></figure>
+<section class="col" id="interviews" style="padding-top:72px">
+<h2 data-k="c242" style="font-size:24px">Numbers showed what. Interviews showed why.</h2>
+<p class="lede" data-k="c243">I talked to four subscribers by video: <strong>two who had never tried</strong> and <strong>two who had tried and stopped</strong>.</p>
+</section>
+<div class="col ivw">
+<div class="chat"><div class="msg"><span class="who" data-k="c244">Zero-waste YouTube subscriber · video interview</span><div class="row"><span aria-hidden="true" class="av" data-k="c245">😔</span><p class="bub" data-k="c246">“I want to do it for the environment, but since no one around me does it, I feel embarrassed and singled out.”</p></div></div></div>
+<figure><img alt="Video interview with four subscribers on Zoom" height="894" loading="lazy" src="img/video-crop.jpg" width="1012"/><figcaption data-k="c247">Video interviews with four subscribers, May 2021.</figcaption></figure>
+</div>
+<style data-own="">.v-cs{
+.ivw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:center;margin-top:40px}
+.ivw .chat{margin-top:0}
+.ivw .msg{max-width:100%}
+.ivw figure{margin:0!important}
+@media(max-width:720px){.ivw{grid-template-columns:minmax(0,1fr);gap:24px}}
+}</style>
+<div class="col">
+<div class="ins">
+<div><small data-k="c248">Barrier 1 · Before starting</small><b data-k="c249">Fear of rejection</b><span data-k="c250">People didn’t start because they worried the restaurant would say no.</span></div>
+<div><small data-k="c251">Barrier 2 · After trying</small><b data-k="c252">Feeling singled out</b><span data-k="c253">People stopped because they felt they were the only ones doing it.</span></div>
+</div>
+<p class="lede" data-k="c254" style="margin-top:28px">My first plan, reviews on a map, solved neither. So I designed for both barriers.</p>
+</div>
+<style data-own="">.v-cs{
+.hmw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px}
+.hmw div{background:var(--mint);border-radius:16px;padding:24px}
+.hmw small{display:block;font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--green-ink);margin-bottom:10px}
+.hmw b{display:block;font:400 22px/1.35 var(--serif);letter-spacing:-.01em}
+@media(max-width:640px){.hmw{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:1fr;gap:0}
+.pair figure{margin-top:32px}
+@media(max-width:720px){.pair{grid-template-columns:1fr}}
+}</style>
+<section class="col sec" id="ideation">
+<p class="lab" data-k="c255">Ideation</p>
+<h2 data-k="c256">Two barriers became <em>two design questions</em>.</h2>
+<div class="hmw">
+<div><small data-k="c257">For fear</small><b data-k="c258">How might I make the first try feel safe?</b></div>
+<div><small data-k="c259">For isolation</small><b data-k="c260">How might I show people they’re not alone?</b></div>
+</div>
+<p class="lede" data-k="c261" style="margin-top:28px">The survey’s five needs fit under these two questions, and each idea got a place in the app.</p>
+</section>
+<figure class="wide"><img alt="Survey needs mapped to ideas and app menus" height="827" loading="lazy" src="img/needs.jpg" width="1800"/><figcaption data-k="c262">From needs, to ideas, to where each one lives in the app.</figcaption></figure>
+<div class="wide docs">
+<div class="docs-top"><p class="lab" data-k="c263" style="margin:0">Behind the build</p><span class="docs-nav"><button aria-label="Previous" class="dprev" type="button">←</button><button aria-label="Next" class="dnext" type="button">→</button></span></div>
+<p class="docs-note" data-k="c264">With the team, I set up the brand and planned every screen and feature.</p>
+<div class="docs-track">
+<figure><img alt="As-is and to-be" height="623" loading="lazy" src="img/asis.jpg" width="1800"/><figcaption data-k="c265">As-is and to-be</figcaption></figure>
+<figure><img alt="Brand brief" height="859" loading="lazy" src="img/brand.jpg" width="1800"/><figcaption data-k="c266">Brand brief</figcaption></figure>
+<figure><img alt="Feature definition" height="1152" loading="lazy" src="img/funcdef.jpg" width="1800"/><figcaption data-k="c267">Feature definition</figcaption></figure>
+<figure><img alt="Screen spec: writing a post" height="750" loading="lazy" src="img/spec1.jpg" width="1085"/><figcaption data-k="c268">Screen spec: writing a post</figcaption></figure>
+<figure><img alt="Screen spec: input states" height="750" loading="lazy" src="img/spec2.jpg" width="1083"/><figcaption data-k="c269">Screen spec: input states</figcaption></figure>
+<figure><img alt="Screen spec: difficulty and review" height="751" loading="lazy" src="img/spec3.jpg" width="1085"/><figcaption data-k="c270">Screen spec: difficulty and review</figcaption></figure>
+<figure><img alt="Screen spec: photo upload" height="751" loading="lazy" src="img/spec4.jpg" width="1083"/><figcaption data-k="c271">Screen spec: photo upload</figcaption></figure>
+</div>
+</div>
+<style data-own="">.v-cs{
+.docs{margin-top:72px}
+.docs-top{display:flex;justify-content:space-between;align-items:center}
+.docs-note{margin:8px 0 18px;color:var(--soft);font-size:16px}
+.docs-nav{display:flex;gap:8px}
+.docs-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card,#fff);color:inherit;font:400 18px/1 var(--sans);cursor:pointer}
+.docs-nav button:hover{border-color:var(--green);color:var(--green-ink)}
+.docs-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:12px;scrollbar-width:thin}
+.docs-track figure{flex:none;margin:0!important;scroll-snap-align:start}
+.docs-track img{height:300px;width:auto;display:block;border-radius:16px;border:1px solid var(--line);background:#fff}
+.docs-track figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+@media(max-width:720px){.docs-track img{height:220px}}
+}</style>
+<script>
+(function(){var t=document.querySelector('.docs-track');if(!t)return;
+document.querySelector('.dprev').onclick=function(){t.scrollBy({left:-t.clientWidth*.8})};
+document.querySelector('.dnext').onclick=function(){t.scrollBy({left:t.clientWidth*.8})};})();
+</script>
+<style data-own="">.v-cs{
+.qhead{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;margin:72px 0 0;padding:24px;border-radius:16px;background:var(--mint)}
+.qhead i{grid-row:span 2;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--green);color:#fff;font:600 24px/1 var(--serif);font-style:normal}
+.qhead small{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--green-ink);white-space:nowrap}
+.qhead b{font:400 22px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.fx{margin-top:24px}
+.fx h3{font:500 18px/1.35 var(--sans);margin:0 0 6px}
+.fx p{margin:0;font-size:16px;color:var(--soft);max-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+}</style>
+<section class="col sec" id="design">
+<p class="lab" data-k="c272">Design</p>
+<h2 data-k="c273">A small badge for fear. <em>Visible practice</em> for isolation.</h2>
+<div class="qhead" id="q1"><i aria-hidden="true" data-k="c274">?</i><small data-k="c275">Question 1</small><b data-k="c276">How might I make the first try feel safe?</b></div>
+<div class="fx"><h3 data-k="c277">Welcome badge and difficulty rating</h3>
+<p data-k="c278">Posters can mark <mark>“The owner welcomed my container”</mark>, and rate how hard it was from 1 to 5. A low score shows one container is often enough, and the map only shows restaurants within 2 km, about a 15-minute walk.</p></div>
+</section>
+<figure class="wide"><img alt="Feed form and store detail with the difficulty rating and welcomed mark" height="946" loading="lazy" src="img/design1.jpg" width="1800"/></figure>
+<div class="col"><div class="fx"><h3 data-k="c279">Tips and container info</h3>
+<p data-k="c280">A Home banner links to tips I keep publishing, and every post lists the dish and the container used.</p></div></div>
+<figure class="wide"><img alt="Home tip banner, tip screen, and container info on a post" height="946" loading="lazy" src="img/design2.jpg" width="1800"/></figure>
+<div class="col">
+<div class="qhead" id="q2"><i aria-hidden="true" data-k="c281">?</i><small data-k="c282">Question 2</small><b data-k="c283">How might I show people they’re not alone?</b></div>
+<div class="fx"><h3 data-k="c284">Everyone’s Container and comments</h3>
+<p data-k="c285">Pride, not material reward, kept people going. So the app shows <mark>your post count next to everyone’s</mark>, ranks top writers in a Hall of Fame, and lets people talk in comments.</p></div>
+</div>
+<figure class="wide"><img alt="Post counts, Hall of Fame, and comments" height="1074" loading="lazy" src="img/design3.jpg" width="1800"/></figure>
+<div class="col"><div class="fx"><h3 data-k="c286">Cheer messages and a growing character</h3>
+<p data-k="c287">Home shows a new cheer on every refresh, and each post levels up a character through five levels, from a bowl to a pot.</p></div></div>
+<figure class="wide"><img alt="Random cheer message and character levels" height="983" loading="lazy" src="img/design4.jpg" width="1800"/></figure>
+<style data-own="">.v-cs{
+.presshead{font:400 22px/1.35 var(--serif);margin:0 0 20px;letter-spacing:-.01em}
+.press{display:flex;justify-content:center;padding:28px 0 12px}
+.pc{position:relative;flex:0 0 272px;display:block;text-decoration:none;color:inherit;background:#fff;border-radius:16px;padding:10px 10px 16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 28px rgba(30,40,35,.12);transition:transform .45s cubic-bezier(.3,.8,.3,1),box-shadow .45s}
+.pc+.pc{margin-left:-88px}
+.pc:nth-child(1){transform:rotate(-5deg) translateY(6px);z-index:1}
+.pc:nth-child(2){transform:rotate(-1.5deg);z-index:2}
+.pc:nth-child(3){transform:rotate(2deg) translateY(4px);z-index:3}
+.pc:nth-child(4){transform:rotate(5.5deg) translateY(12px);z-index:4}
+.pc:hover,.pc:focus-visible{transform:translateY(-22px) rotate(0) scale(1.06);z-index:10;box-shadow:0 2px 4px rgba(0,0,0,.08),0 24px 48px rgba(30,40,35,.22)}
+.press:hover .pc:not(:hover){filter:saturate(.8) brightness(.97)}
+.pc .im{display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#eee}
+.pc img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.pc .t{display:block;margin:14px 6px 0;font-size:16px;line-height:1.35;font-weight:500;color:#232B36}
+.pc small{display:block;margin:6px 6px 0;font-size:14px;color:#8A8F96}
+.pc:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+@media(max-width:900px){.press{justify-content:flex-start;overflow-x:auto;padding:36px 16px 24px;margin:0 -16px;scroll-snap-type:x mandatory}.pc{flex-basis:230px;scroll-snap-align:center}.pc+.pc{margin-left:12px}.pc{transform:none!important}}
+.take{display:grid;gap:12px;margin-top:40px}
+.take div{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}
+.take div:last-child{border-bottom:1px solid var(--line)}
+.take i{font:400 22px var(--serif);color:var(--green-ink);font-style:normal}
+.take b{display:block;font:500 18px/1.4 var(--sans);margin-bottom:4px}
+.take span{color:var(--soft);font-size:16px}
+}</style>
+<section class="col sec" id="outcome">
+<p class="lab" data-k="c288">Outcome</p>
+<h2 data-k="c289">Viewers became doers. <em>Doers became contributors.</em></h2>
+<p class="lede" data-k="c290">I read every post to see if the design worked. The welcome badge moved people who had hesitated, and readers started following each other’s posts to the same restaurants.</p>
+<div class="chat"><div class="msg r"><span class="who" data-k="c291">A Container Restaurant user</span><div class="row"><p class="bub" data-k="c292">“I saw another user’s post and went to the same place. The owner was so kind!”</p><span aria-hidden="true" class="av" data-k="c293">😊</span></div></div></div>
+</section>
+<figure class="col"><video aria-label="Container Restaurant feeds filled with posts from different users" autoplay="" height="734" loop="" muted="" playsinline="" poster="img/feeds-poster.jpg" src="img/feeds.mp4" style="width:100%;height:auto;border-radius:14px;display:block" width="1200"></video><figcaption data-k="c294">Within two months, the feeds filled with posts from users across the country.</figcaption></figure>
+<div class="col">
+<div class="big">
+<div class="hot"><b data-k="c295">100+</b><span data-k="c296">downloads in 2 months</span></div>
+<div class="hot"><b data-k="c297">100+</b><span data-k="c298">posts from users nationwide in 2 months</span></div>
+<div><b data-k="c299">$2,200</b><span data-k="c300">grant from a Korean green foundation</span></div>
+</div>
+<p class="lede" data-k="c301" style="margin-top:28px"><strong>The app carried this practice beyond physical distance</strong>, but it took a small badge to move those who hesitated. After launch I added reply notifications to keep the conversation going.</p>
+<p class="lab" data-k="c302" id="press" style="margin-top:72px">Press</p>
+<h3 class="presshead" data-k="c303">Media coverage of the BYOC movement in 2021.</h3>
+<div class="press">
+<a class="pc" data-cursor="Open in new tab" href="https://www.bbc.com/korean/news-57153336" rel="noopener" target="_blank"><span class="im"><img alt="" loading="lazy" src="img/press-bbc.jpg"/></span><span class="t" data-k="c304">The BYOC challenge: why I carried a pot to bring home small octopus takeout</span><small data-k="c305">BBC News Korea · May 18, 2021</small></a>
+<a class="pc" data-cursor="Open in new tab" href="https://www.instagram.com/p/CNjobRDpsif/" rel="noopener" target="_blank"><span class="im"><img alt="" loading="lazy" src="img/press-ytk.jpg"/></span><span class="t" data-k="c306">24 hours of zero waste vs. 24 hours of disposables</span><small data-k="c307">YouTube Korea · Apr 12, 2021</small></a>
+<a class="pc" data-cursor="Open in new tab" href="https://youtu.be/wKglQ09tYoU" rel="noopener" target="_blank"><span class="im"><img alt="" loading="lazy" src="img/press-arirang.jpg"/></span><span class="t" data-k="c308">Consumers cutting down on plastic waste by bringing their own containers</span><small data-k="c309">Arirang News · Mar 4, 2021</small></a>
+<a class="pc" data-cursor="Open in new tab" href="https://youtu.be/69354x80NjI" rel="noopener" target="_blank"><span class="im"><img alt="" loading="lazy" src="img/press-mbc.jpg"/></span><span class="t" data-k="c310">Shall we bring our own containers?</span><small data-k="c311">MBC News · Mar 4, 2021</small></a>
+</div>
+</div>
+<section class="col sec" id="reflection">
+<p class="lab" data-k="c312">Reflection</p>
+<h2 data-k="c313">It started a habit. <em>I stopped halfway</em> in proving it.</h2>
+<div class="take">
+<div><i data-k="c314">1</i><p style="margin:0"><b data-k="c315">The answers came from users, not from me.</b><span data-k="c316">Fear and isolation only surfaced once I listened past the numbers.</span></p></div>
+<div><i data-k="c317">2</i><p style="margin:0"><b data-k="c318">Measure the habit, not just the start.</b><span data-k="c319">Two months of posts showed people started. Next I’d track who came back, and test ideas like a progress gauge to the next level.</span></p></div>
+</div>
+</section>
+</main>
+<style data-own="">.v-cs{
+.next{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
+.take>div:last-child{border-bottom:0}
+.next small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.next a{text-decoration:none;font:400 22px/1.35 var(--serif)}
+.next a:hover{color:var(--green-ink)}
+.fn.links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:72px;padding:24px 0 56px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.fn.links a{font:inherit;color:inherit;text-decoration:none}
+.fn.links .built{margin-left:auto}
+.fn.links a:hover{color:var(--green-ink)}
+}</style>
+<footer class="wide next">
+<div><small data-k="c320">Back to</small><a data-k="c321" href="#home">All work →</a></div>
+<span class="fn links"><a data-k="c322" href="mailto:soyhong.design@gmail.com">soyhong.design@gmail.com</a><a data-k="c323" href="https://www.linkedin.com/in/soyhong/">LinkedIn</a><span class="built" data-k="c324">Built with <a href="https://www.anthropic.com/claude-code" rel="noopener" target="_blank">Claude Code</a> · 2026</span></span>
+</footer>
+</div>
+<div class="v-cs" data-view="ax-fair" hidden="" style="--green:#A36BF2;--green-ink:#7A45C9;--mint:#F2EAFD;--mark:#E1CEFB">
+<nav aria-label="On this page" class="side"><ol>
+<li><a href="#x-overview">Overview</a></li>
+<li><a href="#x-ideation">Ideation</a></li>
+<li><a href="#x-design">Design</a></li>
+<li><a href="#x-outcome">Outcome</a></li>
+<li><a href="#x-reflection">Reflection</a></li>
+</ol></nav>
+<div class="crumb"><a class="back" data-k="x325" href="#home">← Work</a> <span aria-hidden="true" data-k="x326">/</span> <b data-k="x327">AX Fair</b></div>
+<header class="col head">
+<span class="kicker" data-k="x328">Client work · 2025</span>
+<h1 data-k="x329">Turning a quiet poster session into guided discovery</h1>
+<p class="dek" data-k="x330">At LG AX Fair 2025, I moved 36 printed project posters into touch kiosks and designed a keyword-based logic that recommends the posters each attendee cares about.</p>
+<dl class="meta">
+<div><dt data-k="x331">Role</dt><dd data-k="x332">Project Manager<span>HSAD</span></dd></div>
+<div><dt data-k="x333">Client</dt><dd data-k="x334">LG Group</dd></div>
+<div><dt data-k="x335">Timeline</dt><dd data-k="x336">Jun – Sep 2025<span>4 months</span></dd></div>
+<div><dt data-k="x337">Type</dt><dd data-k="x338">Tech fair<span>Poster session kiosks</span></dd></div>
+</dl>
+</header>
+<div class="wide">
+<div class="cover"><img alt="The AX Fair 2025 atrium at LG Science Park" height="1333" src="img/ax/cover3.jpg" width="2000"/></div>
+<div class="stats">
+<div class="stat"><b data-k="x339">3,700</b><span data-k="x340">attendees, a record for the fair</span></div>
+<div class="stat"><b data-k="x341">36</b><span data-k="x342">AX project posters</span></div>
+<div class="stat"><b data-k="x343">3,200+</b><span data-k="x344">popular-vote participants</span></div>
+<div class="stat"><b data-k="x345">~1,900</b><span data-k="x346">kiosk uses</span></div>
+</div>
+<nav aria-label="Sections" class="toc">
+<a href="#x-overview">Overview</a><a href="#x-ideation">Ideation</a><a href="#x-design">Design</a><a href="#x-outcome">Outcome</a><a href="#x-reflection">Reflection</a>
+</nav>
+</div>
+<style data-own="">.v-cs{
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.xsteps{display:flex;flex-direction:column;gap:56px;margin-top:40px}
+.xstep figure{margin:16px 0 0!important}
+.xhead{display:flex;align-items:center;gap:12px}
+.xhead i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font:600 13px/28px var(--sans);font-style:normal;text-align:center}
+.xhead b{font:400 22px/1.35 var(--serif);color:var(--ink)}
+.xstep p{margin:8px 0 0 40px;color:var(--soft);font-size:16px;line-height:1.65}
+.ba{position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;margin-top:40px;user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
+.ba .ba-before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba-line i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:var(--ink);font:600 15px/44px var(--sans);font-style:normal;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba-tag{position:absolute;top:16px;padding:6px 12px;border-radius:999px;background:rgba(20,20,24,.6);color:#fff;font-size:13px;pointer-events:none}
+.ba-tag.l{left:16px}.ba-tag.r{right:16px}
+.wcap{margin-top:12px;font-size:14px;color:var(--muted)}
+.xduo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.xduo figure{margin:0!important}
+.xduo img{aspect-ratio:16/10;object-fit:cover}
+.kd{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:center;margin-top:16px}
+.kd-dev{position:relative;padding:14px 14px 0;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#F7F7F7,#E9E9EA);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05),0 40px 50px -40px rgba(30,25,20,.45)}
+.kd-dev::after{content:"";position:absolute;left:8%;right:8%;bottom:-14px;height:18px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.18),transparent 70%)}
+.kd-ped{height:150px;margin:0 -14px;background:linear-gradient(90deg,#E4E4E5,#F1F1F2 45%,#E2E2E3)}
+.kd-scr{position:relative;aspect-ratio:863/1530;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);overflow:hidden;background:#E9D9FB}
+.kd-s{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;border-radius:0!important;box-shadow:none!important}
+.kd[data-step="1"] .s1,.kd[data-step="2"] .s2,.kd[data-step="3"] .s3,.kd[data-step="4"] .s4{opacity:1}
+.kd-hot,.kd-chip,.kd-go{position:absolute;display:none;border-radius:999px}
+.kd[data-step="1"] .h1,.kd[data-step="2"] .kd-chip,.kd[data-step="3"] .h3,.kd[data-step="4"] .h4{display:block}.kd[data-step="2"] .kd-go{display:flex}
+.kd-chip.on{background:rgba(120,60,220,.92);box-shadow:inset 0 0 0 2px #fff}
+.kd-chip.on::after{content:attr(data-t);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:600 11px var(--sans)}
+.kd-go{align-items:center;justify-content:center;color:#9A93A6;font:600 12px var(--sans);background:#EEEAF3;border-radius:999px}
+.kd-go span{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.kd-go.ready{background:#6E3FD8;color:#fff}
+.kd-qr{position:absolute;border-radius:8px;opacity:0;pointer-events:none}
+.kd[data-step="4"] .kd-qr{opacity:1;animation:qr 1.6s ease-in-out infinite}
+
+.kd-tap{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff;box-shadow:0 4px 14px rgba(40,20,70,.35);
+  opacity:0;pointer-events:none;transition:left .55s cubic-bezier(.4,0,.2,1),top .55s cubic-bezier(.4,0,.2,1),opacity .2s}
+.kd-tap.show{opacity:1}.kd-tap.press{transform:scale(.7)}
+.kd-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kd-steps li>div{box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px 1fr;gap:2px 12px;padding:14px 16px;border-radius:14px;transition:background .2s}
+.kd-steps i{grid-row:span 2;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--soft);font:600 12px/24px var(--sans);font-style:normal;text-align:center;transition:background .2s,color .2s}
+.kd-steps b{font-weight:500;font-size:16px}
+.kd-steps span{font-size:14px;color:var(--muted);line-height:1.5}
+.kd[data-step="1"] [data-s="1"]>div,.kd[data-step="2"] [data-s="2"]>div,.kd[data-step="3"] [data-s="3"]>div,.kd[data-step="4"] [data-s="4"]>div{background:var(--mint)}
+.kd[data-step="1"] [data-s="1"] i,.kd[data-step="2"] [data-s="2"] i,.kd[data-step="3"] [data-s="3"] i,.kd[data-step="4"] [data-s="4"] i{background:var(--green);color:#fff}
+.dc{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:center;margin-top:72px;padding:32px;border-radius:20px;background:var(--mint)}
+.dc .lab{margin:0 0 8px}
+.dc h3{font:400 22px/1.35 var(--serif);margin:0 0 16px}
+.dc p{margin:0 0 12px}
+.dc-chips{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.dc-chips li{font-size:12px;padding:6px 12px;border-radius:999px;background:#fff;color:var(--green-ink)}
+.dc-phone{position:relative;margin:0!important;padding:11px;border-radius:46px;background:#0E0E10;box-shadow:inset 0 0 0 1.5px #3C3C42,inset 0 0 0 4px #0E0E10,0 0 0 1px #9A9AA2,0 30px 60px -28px rgba(40,20,70,.55)}
+.dc-phone::before{content:"";position:absolute;z-index:2;left:50%;top:21px;width:30%;height:24px;margin-left:-15%;border-radius:999px;background:#000}
+.dc-phone::after{content:"";position:absolute;left:-3px;top:22%;width:3px;height:9%;border-radius:2px 0 0 2px;background:#8E8E96;box-shadow:0 70px 0 #8E8E96,calc(100% + 0px) 0 0 transparent}
+.dc-side{position:absolute;right:-3px;top:28%;width:3px;height:14%;border-radius:0 2px 2px 0;background:#8E8E96}
+.dc-sb{position:absolute;z-index:1;left:11px;right:11px;top:11px;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;color:#fff;font:600 13px var(--sans);pointer-events:none}
+.dc-sb span:last-child{display:flex;gap:5px;align-items:center}
+.dc-phone video{display:block;width:100%;aspect-ratio:540/1010;object-fit:cover;object-position:center bottom;border-radius:36px;background:#E9C6F5}
+.dc-snd{all:unset;position:absolute;right:22px;bottom:26px;padding:6px 12px;border-radius:999px;background:rgba(20,16,28,.6);color:#fff;font-size:12px;cursor:pointer;white-space:nowrap}
+@media(max-width:720px){.kd{grid-template-columns:1fr;gap:24px}.kd-dev{width:min(260px,72%);margin:0 auto}.kd-ped{height:110px}.dc{grid-template-columns:1fr;padding:24px}.dc-phone{width:min(240px,70%);margin:0 auto!important}}
+.xscreens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.xscreens figure{margin:0!important}
+.xscreens img{border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px rgba(30,30,40,.10)}
+.xscreens figcaption{display:flex;align-items:center;gap:8px}
+.xscreens i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font:600 11px/20px var(--sans);font-style:normal;text-align:center}
+@media(max-width:720px){.xstep p{margin-left:0}.xduo{grid-template-columns:1fr}.xscreens{grid-template-columns:1fr 1fr}}
+}@keyframes qr{0%,100%{box-shadow:0 0 0 0 rgba(163,107,242,.0),inset 0 0 0 2px rgba(163,107,242,.9)}50%{box-shadow:0 0 0 8px rgba(163,107,242,.35),inset 0 0 0 2px rgba(163,107,242,.9)}}</style>
+<main>
+<section class="col sec" id="x-overview">
+<p class="lab" data-k="x347">Overview</p>
+<h2 data-k="x348">36 AX projects, <em>one quiet foyer.</em></h2>
+<p class="lede" data-k="x349">LG AX Fair is LG Group’s annual showcase of how AI is changing work across its affiliates. Every affiliate shares its AX projects as posters, so the poster session is where colleagues can learn from each other’s work.</p>
+<p class="lede" data-k="x350">I was responsible for the attendee experience of that session. It sat in a <strong>quiet, isolated foyer</strong> of the exhibition hall, away from where people gathered.</p>
+<p class="ask" data-k="x351"><small>The question that guided me</small>How might I help each attendee find the posters that matter to them, even with no one there to guide them?</p>
+</section>
+<section class="col sec" id="x-ideation">
+<p class="lab" data-k="x352">Ideation</p>
+<h2 data-k="x353">Posters stay. <em>How people find them changes.</em></h2>
+<p class="lede" data-k="x354">In 2024, the poster session was a row of printed posters on stands. Thirty-six of them in a quiet foyer gave attendees little reason to stop, and no easy way to tell which projects related to their own work.</p>
+<p class="lede" data-k="x355">Every affiliate still had to present a poster, so removing them wasn’t an option. <mark>The posters had to stay; the way people found them had to change.</mark> So I moved them into touch kiosks: instead of browsing all 36, an attendee picks the topics they care about, and the kiosk suggests the posters that match.</p>
+</section>
+<div class="col">
+<div class="ba" style="--p:50%">
+<img alt="AX Fair 2025: the poster session as a wall of touch kiosks" height="1200" src="img/ax/wall.jpg" width="1800"/>
+<img alt="DX Fair 2024: printed posters on stands" class="ba-before" height="900" src="img/ax/p2024c.jpg" width="1350"/>
+<span class="ba-tag l" data-k="x356">2024 · Printed posters</span><span class="ba-tag r" data-k="x357">2025 · Touch kiosks</span>
+<span aria-hidden="true" class="ba-line"><i data-k="x358">‹ ›</i></span>
+<input aria-label="Drag to compare 2024 and 2025" max="100" min="0" type="range" value="50"/>
+</div>
+<p class="wcap" data-k="x359">Drag to compare the poster session in 2024 and 2025.</p>
+</div>
+<section class="col sec" id="x-design">
+<p class="lab" data-k="x360">Design</p>
+<h2 data-k="x361">A recommendation logic <em>in three steps.</em></h2>
+<p class="lede" data-k="x362">Working with AI, I analyzed each project’s core technology, application area and expected impact, and turned them into a shared keyword system.</p>
+<div class="xsteps">
+<div class="xstep">
+<div class="xhead"><i aria-hidden="true" data-k="x363">1</i><b data-k="x364">Keyword mapping</b></div>
+<p data-k="x365">From the 36 posters, I drew out <mark>21 shared keywords</mark> and mapped each project’s core and related keywords.</p>
+<figure class="wide"><img alt="Three posters, each mapped to three keywords" height="1200" loading="lazy" src="img/ax/01.jpg" width="1800"/></figure>
+</div>
+<div class="xstep">
+<div class="xhead"><i aria-hidden="true" data-k="x366">2</i><b data-k="x367">Weighted scoring</b></div>
+<p data-k="x368">Each keyword an attendee picks adds a weighted score to every poster that shares it, so <mark>closer matches score higher.</mark></p>
+<figure class="wide"><img alt="A poster scoring 7 of 9 against a visitor’s three keywords" height="1200" loading="lazy" src="img/ax/02.jpg" width="1800"/></figure>
+</div>
+<div class="xstep">
+<div class="xhead"><i aria-hidden="true" data-k="x369">3</i><b data-k="x370">Recommendation flow</b></div>
+<p data-k="x371">The kiosk shows the <mark>top five posters first</mark>, letting attendees discover related work across affiliates and job functions.</p>
+<figure class="wide"><img alt="Top five posters ranked by match score" height="1200" loading="lazy" src="img/ax/03.jpg" width="1800"/></figure>
+</div>
+</div>
+<p class="lab" data-k="x372" style="margin-top:72px">On the kiosk</p>
+<div class="kd" data-step="1">
+<div aria-hidden="true" class="kd-dev">
+<div class="kd-scr">
+<img alt="Kiosk home screen" class="kd-s s1" height="1530" src="img/ax/s1.jpg" width="863"/>
+<img alt="Keyword selection screen" class="kd-s s2" height="1530" loading="lazy" src="img/ax/s2.jpg" width="863"/>
+<img alt="Personalized top five posters" class="kd-s s3" height="1530" loading="lazy" src="img/ax/s3.jpg" width="863"/>
+<img alt="Poster detail screen with a QR code" class="kd-s s4" height="1532" loading="lazy" src="img/ax/s4b.jpg" width="861"/>
+<span class="kd-hot h1" data-go="2" style="left:4%;top:68%;width:92%;height:8%"></span>
+<span class="kd-chip" data-chip="0" data-t="AI Agent" style="left:7.5%;top:31.8%;width:27%;height:5.4%"></span>
+<span class="kd-chip" data-chip="1" data-t="업무 자동화" style="left:7.5%;top:52.8%;width:27%;height:5.4%"></span>
+<span class="kd-chip" data-chip="2" data-t="생산성 향상" style="left:7.5%;top:73.9%;width:27%;height:5.4%"></span>
+<span class="kd-go" data-go="3" style="left:25%;top:91.3%;width:45.5%;height:5.6%"><span data-k="x373">추천받기  <b>0</b> / 5</span></span>
+<span class="kd-hot h3" data-go="4" style="left:4%;top:26.5%;width:92%;height:12%"></span>
+<span aria-hidden="true" class="kd-qr" style="left:78.5%;top:2.4%;width:19%;height:11%"></span>
+<span class="kd-hot h4" data-go="1" style="left:73%;top:91.5%;width:23%;height:6%"></span>
+<span aria-hidden="true" class="kd-tap"></span>
+</div>
+<div class="kd-ped"></div>
+</div>
+<div class="kd-side">
+<ol class="kd-steps">
+<li data-s="1"><div><i data-k="x374">1</i><b data-k="x375">Home</b><span data-k="x376">Tap to get poster picks by keyword, or browse by affiliate or topic.</span></div></li>
+<li data-s="2"><div><i data-k="x377">2</i><b data-k="x378">Pick up to 5 keywords</b><span data-k="x379">Across AI technology, job function, and expected impact.</span></div></li>
+<li data-s="3"><div><i data-k="x380">3</i><b data-k="x381">Your top 5</b><span data-k="x382">Posters ranked by match score, across affiliates.</span></div></li>
+<li data-s="4"><div><i data-k="x383">4</i><b data-k="x384">Poster detail</b><span data-k="x385">The full poster, with a QR code to the AI docent.</span></div></li>
+</ol>
+</div>
+</div>
+<div class="dc">
+<div class="dc-txt">
+<p class="lab" data-k="x386">Added feature</p>
+<h3 data-k="x387">An AI docent for every poster</h3>
+<p data-k="x388">At a booth, someone from the team is there to explain the work. <mark>A poster has no one standing next to it.</mark> That was the session’s biggest limit, so I added a way to hear the story behind each project.</p>
+<p data-k="x389">Every poster carried a QR code in its top-right corner. Scanning it opened an <mark>AI docent that read the project owner’s own script aloud</mark>, with subtitles, on the attendee’s phone. No app, no waiting for a presenter.</p>
+<ul class="dc-chips"><li data-k="x390">QR on every poster</li><li data-k="x391">Owner-written script</li><li data-k="x392">Voice + subtitles</li></ul>
+</div>
+<figure class="dc-phone"><span aria-hidden="true" class="dc-side"></span><span aria-hidden="true" class="dc-sb"><span data-k="x393">9:41</span><span><svg fill="#fff" height="11" viewbox="0 0 16 11" width="16"><rect height="4" rx="1" width="3" x="0" y="7"></rect><rect height="6" rx="1" width="3" x="4.3" y="5"></rect><rect height="8.5" rx="1" width="3" x="8.6" y="2.5"></rect><rect height="11" rx="1" width="3" x="12.9" y="0"></rect></svg><svg fill="none" height="11" viewbox="0 0 24 11" width="24"><rect height="10" opacity=".5" rx="3" stroke="#fff" width="20" x=".5" y=".5"></rect><rect fill="#fff" height="7" rx="1.6" width="16" x="2" y="2"></rect><rect fill="#fff" height="4" opacity=".5" rx=".7" width="1.5" x="21.5" y="3.5"></rect></svg></span></span><video aria-label="AI docent reading a poster script with subtitles" autoplay="" loop="" muted="" playsinline="" poster="img/ax/docent-p.jpg" preload="metadata" src="img/ax/docent.mp4"></video>
+<button aria-label="Turn sound on" class="dc-snd" type="button">Sound off</button></figure>
+</div>
+</section>
+<section class="col sec" id="x-outcome">
+<p class="lab" data-k="x394">Outcome</p>
+<h2 data-k="x395">Posters people walked past <em>became something to explore.</em></h2>
+<div class="big">
+<div class="hot"><b data-k="x396">~1,900</b><span data-k="x397">kiosk uses over the fair</span></div>
+<div><b data-k="x398">36</b><span data-k="x399">posters, one search by interest</span></div>
+<div><b data-k="x400">Top 5</b><span data-k="x401">matches shown first</span></div>
+</div>
+<p class="lede" data-k="x402" style="margin-top:40px">Printed posters leave no record of who stopped. The kiosks logged about 1,900 uses, so for the first time the session had a measure of interest.</p>
+</section>
+<div class="col"><figure class="wide"><img alt="Attendees using the poster session kiosks at AX Fair 2025" height="1200" loading="lazy" src="img/ax/cover2.jpg" width="1800"/><figcaption data-k="x403">AX Fair 2025, Sep 11–12 at LG Science Park.</figcaption></figure></div>
+<div class="col xduo">
+<figure><img alt="An attendee browsing R&amp;D posters on a kiosk" height="1200" loading="lazy" src="img/ax/use1.jpg" width="1800"/></figure>
+<figure><img alt="Two attendees reading a poster on a kiosk" height="1200" loading="lazy" src="img/ax/use2.jpg" width="1800"/></figure>
+</div>
+<section class="col sec" id="x-reflection">
+<p class="lab" data-k="x404">Reflection</p>
+<h2 data-k="x405">1,900 uses. <em>But did it help?</em></h2>
+<div class="take">
+<div><i data-k="x406">1</i><p style="margin:0"><b data-k="x407">Uses aren’t understanding.</b><span data-k="x408">1,900 uses couldn’t tell me how much the recommendations helped attendees grasp the content. Next time I’d measure that and refine the design.</span></p></div>
+<div><i data-k="x409">2</i><p style="margin:0"><b data-k="x410">The kiosk was one answer.</b><span data-k="x411">I explored information design through a touch kiosk. I want to learn which other technologies could draw people in even deeper.</span></p></div>
+</div>
+</section>
+</main>
+<footer class="wide next"><div><small data-k="x412">Back to</small><a data-k="x413" href="#home">All work →</a></div><span class="fn links"><a data-k="x414" href="mailto:soyhong.design@gmail.com">soyhong.design@gmail.com</a><a data-k="x415" href="https://www.linkedin.com/in/soyhong/">LinkedIn</a><span class="built" data-k="x416">Built with <a href="https://www.anthropic.com/claude-code" rel="noopener" target="_blank">Claude Code</a> · 2026</span></span></footer>
+</div>
+<div class="v-cs" data-view="webos" hidden="" style="--green:#E8503F;--green-ink:#B8392B;--mint:#FDE8E5;--mark:#F9C9C2">
+<nav aria-label="On this page" class="side"><ol>
+<li><a href="#w-overview">Overview</a></li>
+<li><a href="#w-research">Research</a></li>
+<li><a href="#w-ideation">Ideation</a></li>
+<li><a href="#w-design">Design</a></li>
+<li><a href="#w-outcome">Outcome</a></li>
+<li><a href="#w-reflection">Reflection</a></li>
+</ol></nav>
+<div class="crumb"><a class="back" data-k="w417" href="#home">← Work</a> <span aria-hidden="true" data-k="w418">/</span> <b data-k="w419">webOS Summit</b></div>
+<header class="col head">
+<span class="kicker" data-k="w420">Client work · 2026</span>
+<h1 data-k="w421">Moving an exhibition to where attendees already were</h1>
+<p class="dek" data-k="w422">LG Electronics’ webOS Summit 2026, held October 7–9. I moved a partner exhibition that few people visited onto the route everyone walked, and rebuilt it around the way webOS organizes content.</p>
+<dl class="meta">
+<div><dt data-k="w423">Role</dt><dd data-k="w424">Exhibition PM<span>HSAD</span></dd></div>
+<div><dt data-k="w425">Client</dt><dd data-k="w426">LG Electronics</dd></div>
+<div><dt data-k="w427">Timeline</dt><dd data-k="w428">Apr – Oct 2026<span>7 months</span></dd></div>
+<div><dt data-k="w429">Team</dt><dd data-k="w430">3 PMs<span>Conference, hospitality, exhibition (me)</span></dd></div>
+</dl>
+</header>
+<div class="wide">
+<div class="cover"><img alt="The webOS Summit 2026 entrance arch" height="1200" src="img/webos/cover.jpg" width="1800"/></div>
+<div class="stats">
+<div class="stat"><b data-k="w431">119 → 521</b><span data-k="w432">exhibition visitors</span></div>
+<div class="stat"><b data-k="w433">+338%</b><span data-k="w434">more visitors than 2024</span></div>
+<div class="stat"><b data-k="w435">3.9 → 4.7</b><span data-k="w436">attendee satisfaction (out of 5)</span></div>
+<div class="stat"><b data-k="w437">4</b><span data-k="w438">themed zones</span></div>
+</div>
+<nav aria-label="Sections" class="toc">
+<a href="#w-overview">Overview</a><a href="#w-research">Research</a><a href="#w-ideation">Ideation</a><a href="#w-design">Design</a><a href="#w-outcome">Outcome</a><a href="#w-reflection">Reflection</a>
+</nav>
+</div>
+<style data-own="">.v-cs{
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.duo figure,.quad figure{margin:0!important}
+.duo img,.quad img{aspect-ratio:3/2;object-fit:cover}
+.duo.free img{aspect-ratio:auto}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
+.three div{background:var(--card);border-radius:16px;padding:24px}
+.three i{display:block;font:400 22px/1 var(--serif);font-style:normal;color:var(--green-ink);margin-bottom:14px}
+.three b{display:block;font:500 18px/1.35 var(--sans);margin-bottom:8px}
+.three span{display:block;font-size:16px;line-height:1.65;color:var(--soft)}
+.chat{display:flex;flex-direction:column;gap:24px;margin-top:40px}
+.msg{display:flex;flex-direction:column;align-items:flex-start;max-width:88%}
+.msg.r{align-self:flex-end;align-items:flex-end}
+.who{font-size:14px;color:var(--muted);margin:0 0 10px 64px}
+.msg.r .who{margin:0 64px 10px 0}
+.msg .row{display:flex;align-items:flex-end;gap:16px}
+.av{flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--mint);border:1.5px solid var(--mark);margin-bottom:-18px}
+.bub{margin:0;padding:24px;border-radius:16px;background:#F1F1F1;border:1px solid #E4E4E4;font-size:16px;line-height:1.65;color:var(--ink)}
+.wnote{margin-top:16px;font-size:14px;line-height:1.5;color:var(--muted)}
+.qhead.num i{font:600 22px/1 var(--sans)}
+@media(max-width:720px){.duo,.quad,.three{grid-template-columns:1fr}.msg{max-width:100%}.av{width:36px;height:36px;font-size:17px}.who{margin-left:52px}.msg.r .who{margin-right:52px}}
+}</style>
+<main>
+<section class="col sec" id="w-overview">
+<p class="lab" data-k="w439">Overview</p>
+<h2 data-k="w440">Partners wanted the exhibits. <em>They just never got there.</em></h2>
+<p class="lede" data-k="w441">webOS Summit is LG Electronics’ flagship global partner event: three days of sessions, workshops, and dinners where LG and its partners agree on what webOS should do next. A partner exhibition runs alongside it, so attendees can try webOS features and talk with the specialists behind them.</p>
+<p class="lede" data-k="w442">In 2024, that exhibition drew only <strong>119 visitors</strong>.</p>
+<p class="ask" data-k="w443"><small>The question that guided me</small>How might I bring the exhibition to attendees, instead of bringing attendees to the exhibition?</p>
+</section>
+<section class="col sec" id="w-research">
+<p class="lab" data-k="w444">Research</p>
+<h2 data-k="w445">Hard to find, <em>hard to read,</em> hard to remember.</h2>
+<p class="lede" data-k="w446">After the 2024 Summit, I went through the attendee survey and what partners told me on site. Three problems kept coming up.</p>
+<div class="three">
+<div><i data-k="w447">1</i><b data-k="w448">Hard to find</b><span data-k="w449">The exhibition sat in its own ballroom, off the route attendees walked. With every minute of the schedule taken, few made the detour.</span></div>
+<div><i data-k="w450">2</i><b data-k="w451">No theme, no one to ask</b><span data-k="w452">Booths had no theme, so partners couldn’t tell which specialist matched their field, and networking had no place to happen.</span></div>
+<div><i data-k="w453">3</i><b data-k="w454">One look for everything</b><span data-k="w455">Every booth had the same white wall and single screen. The hardware stood out, but webOS itself didn’t.</span></div>
+</div>
+<div class="chat">
+<div class="msg"><span class="who" data-k="w456">Partner #1 · 2024</span><div class="row"><span aria-hidden="true" class="av" data-k="w457">😕</span><p class="bub" data-k="w458">“It felt too conference-focused. I wished I could’ve walked the exhibits and gone deeper with the booth staff.”</p></div></div>
+<div class="msg r"><span class="who" data-k="w459">Partner #2 · 2024</span><div class="row"><p class="bub" data-k="w460">“Nothing showed what each zone’s theme was. I didn’t know who to talk to about my field, or where to meet other partners.”</p><span aria-hidden="true" class="av" data-k="w461">😣</span></div></div>
+</div>
+</section>
+<figure class="col"><img alt="2024 floor plan: the exhibition hall beside the main route" height="714" loading="lazy" src="img/webos/plan24.jpg" width="1146"/><figcaption data-k="w462">2024: the exhibition hall sat next to the main route, not on it.</figcaption></figure>
+<div class="col duo">
+<figure><img alt="2024 exhibition booths" height="1199" loading="lazy" src="img/webos/y24a.jpg" width="1800"/></figure>
+<figure><img alt="2024 exhibition booths with plain white walls" height="1200" loading="lazy" src="img/webos/y24b.jpg" width="1800"/></figure>
+</div>
+<div class="col"><p class="wnote" data-k="w463">2024: every booth used the same plain wall, device by device.</p></div>
+<section class="col sec" id="w-ideation">
+<p class="lab" data-k="w464">Ideation</p>
+<h2 data-k="w465">The schedule was full, <em>so I followed the breaks.</em></h2>
+<p class="lede" data-k="w466">My first idea was to give the exhibition its own slot. But the three-day schedule was already packed, and any slot would take time from a session.</p>
+<p class="lede" data-k="w467">So I changed the question: <mark>where did attendees already go in their free time?</mark> <mark>Every one of them crossed the foyer</mark> outside the main hall, before each session and again on the way to dinner.</p>
+</section>
+<figure class="col"><img alt="2026 floor plan: the exhibition along the foyer on the main route" height="402" loading="lazy" src="img/webos/plan26.jpg" width="1146"/><figcaption data-k="w468">2026: the exhibition moved into the foyer, on the route between every session.</figcaption></figure>
+<section class="col sec" id="w-design">
+<p class="lab" data-k="w469">Design</p>
+<h2 data-k="w470">Three moves, <em>one route.</em></h2>
+<div class="qhead num"><i aria-hidden="true" data-k="w471">1</i><small data-k="w472">Move 1</small><b data-k="w473">Put the exhibition on the main route</b></div>
+<div class="fx"><p data-k="w474">Instead of competing for a slot, <mark>the exhibition lined the foyer</mark> outside the Grand Ballroom, which attendees crossed several times a day.</p></div>
+</section>
+<figure class="col"><img alt="Rendering of the exhibition in the foyer" height="646" loading="lazy" src="img/webos/render.jpg" width="1150"/></figure>
+<div class="col">
+<div class="qhead num"><i aria-hidden="true" data-k="w475">2</i><small data-k="w476">Move 2</small><b data-k="w477">Group booths the way webOS groups content</b></div>
+<div class="fx"><p data-k="w478">webOS folds Disney+, Netflix, and Hulu into one Movies &amp; TV category. <mark>I used the same logic:</mark> I listed what each booth showed, grouped similar ones, and named four zones. Now partners could see which zone matched their field.</p></div>
+</div>
+<div class="col duo free">
+<figure><img alt="webOS home screen with content categories" height="512" loading="lazy" src="img/webos/home.jpg" width="768"/><figcaption data-k="w479">webOS groups content into categories.</figcaption></figure>
+<figure><img alt="Table grouping booths into four zones" height="324" loading="lazy" src="img/webos/table.jpg" width="1094"/><figcaption data-k="w480">I grouped the booths into four zones the same way.</figcaption></figure>
+</div>
+<figure class="col"><img alt="Final zone plan along the foyer" height="329" loading="lazy" src="img/webos/zones.jpg" width="1800"/><figcaption data-k="w481">The final zone plan.</figcaption></figure>
+<div class="col">
+<div class="qhead num"><i aria-hidden="true" data-k="w482">3</i><small data-k="w483">Move 3</small><b data-k="w484">Give each zone its own look</b></div>
+<div class="fx"><p data-k="w485">Each zone got its own wall graphic and tagline, like “Inspiration Across Every Interest” and “Shopping Across Every Discovery,” so <mark>visitors noticed the content and service first, not the device.</mark></p></div>
+</div>
+<div class="col duo">
+<figure><img alt="Travel zone rendering with a world-map wall" height="1013" loading="lazy" src="img/webos/travel.jpg" width="1800"/><figcaption data-k="w486">A world-map wall and suitcase props for the travel theme.</figcaption></figure>
+<figure><img alt="Convenience-store concept rendering" height="1013" loading="lazy" src="img/webos/store.jpg" width="1800"/><figcaption data-k="w487">A convenience-store set to show what B2B signage can do.</figcaption></figure>
+</div>
+<section class="col sec" id="w-outcome">
+<p class="lab" data-k="w488">Outcome</p>
+<h2 data-k="w489">Partners came for the demos, <em>then stayed to talk.</em></h2>
+<div class="big">
+<div class="hot"><b data-k="w490">119 → 521</b><span data-k="w491">exhibition visitors (+338%)</span></div>
+<div class="hot"><b data-k="w492">3.9 → 4.7</b><span data-k="w493">attendee satisfaction (out of 5)</span></div>
+<div><b data-k="w494">4</b><span data-k="w495">themed zones on the main route</span></div>
+</div>
+<p class="lede" data-k="w496" style="margin-top:40px">The exhibition became more than a tech demo. In the space that sat empty in 2024, <mark>partners talked with LG specialists and with each other.</mark></p>
+</section>
+<div class="col quad">
+<figure><img alt="An LG specialist presenting to partners at the travel zone" height="1200" loading="lazy" src="img/webos/o1.jpg" width="1800"/></figure>
+<figure><img alt="Partners talking at the advertising zone" height="1198" loading="lazy" src="img/webos/o2.jpg" width="1800"/></figure>
+<figure><img alt="Partners in conversation at the Gallery+ booth" height="1198" loading="lazy" src="img/webos/o3.jpg" width="1800"/></figure>
+<figure><img alt="Partners laughing together in the foyer" height="1198" loading="lazy" src="img/webos/o4.jpg" width="1800"/></figure>
+</div>
+<div class="col"><p class="wnote" data-k="w497">Visitors: in 2024, counted at the exhibition door; in 2026, counted by hand in each zone every hour. Satisfaction: post-event surveys, 50 of 297 attendees in 2024 and 82 of 345 in 2026.</p></div>
+<section class="col sec" id="w-reflection">
+<p class="lab" data-k="w498">Reflection</p>
+<h2 data-k="w499">The foyer worked. <em>Next time, I’ll test why.</em></h2>
+<div class="take">
+<div><i data-k="w500">1</i><p style="margin:0"><b data-k="w501">Software logic is a user, too.</b><span data-k="w502">Turning webOS’s information architecture into a floor plan was my first step from physical space toward digital design.</span></p></div>
+<div><i data-k="w503">2</i><p style="margin:0"><b data-k="w504">I solved it with instinct.</b><span data-k="w505">I moved the exhibition based on what I saw on site. Next time I’d track how attendees move, test a layout, and measure again.</span></p></div>
+</div>
+</section>
+</main>
+<footer class="wide next"><div><small data-k="w506">Back to</small><a data-k="w507" href="#home">All work →</a></div><span class="fn links"><a data-k="w508" href="mailto:soyhong.design@gmail.com">soyhong.design@gmail.com</a><a data-k="w509" href="https://www.linkedin.com/in/soyhong/">LinkedIn</a><span class="built" data-k="w510">Built with <a href="https://www.anthropic.com/claude-code" rel="noopener" target="_blank">Claude Code</a> · 2026</span></span></footer>
+</div>
+<script data-own="">
+(function(){
+  var r=document.documentElement;
+  [].forEach.call(document.querySelectorAll('.theme'),function(b){b.addEventListener('click',function(){
+    var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);
+    r.setAttribute('data-theme',dark?'light':'dark');
+  });});
+})();
+</script>
+<script data-own="">
+(function(){
+  var q=document.querySelector('.brw-q'); if(!q) return; var full=q.textContent, done=false;
+  function type(){ if(done) return; done=true; if(document.documentElement.classList.contains('editing')) return; full=q.textContent; q.textContent=''; var i=0;
+    (function step(){ q.textContent=full.slice(0,++i); if(i<full.length) setTimeout(step,70+Math.random()*60); })(); }
+  new IntersectionObserver(function(es){ if(es[0].isIntersecting) type(); },{threshold:.6}).observe(q.closest('.brw'));
+})();
+(function(){
+  function off(){document.querySelectorAll('.ow-ph.on').forEach(function(x){x.classList.remove('on')})}
+  document.addEventListener('click',function(e){
+    if(document.documentElement.classList.contains('editing')) return;
+    var c=e.target.closest('.ow-ph'); var was=c&&c.classList.contains('on'); off(); if(c&&!was) c.classList.add('on');
+  });
+})();
+</script>
+<script data-own="">
+(function(){
+  function sync(){ document.querySelectorAll('[data-view] video[autoplay]').forEach(function(v){ var on=!v.closest('[data-view]').hidden; if(on){ v.muted=true; v.setAttribute('playsinline',''); var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); }); }
+  addEventListener('hashchange',function(){ setTimeout(sync,60); }); addEventListener('load',sync); document.addEventListener('visibilitychange',function(){ if(!document.hidden) sync(); }); setTimeout(sync,300);
+  document.addEventListener('touchstart',function once(){ sync(); document.removeEventListener('touchstart',once); },{passive:true});
+})();
+document.querySelectorAll('.pc').forEach(function(c){c.addEventListener('click',function(e){
+  if(document.documentElement.classList.contains('editing')||c.getAttribute('href')==='#') e.preventDefault();
+});});
+(function(){
+  var links=[].slice.call(document.querySelectorAll('[data-view=container-restaurant] .side a'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function update(){ if(document.querySelector('[data-view=container-restaurant]').hidden) return;
+    var y=window.innerHeight*0.35, cur=0;
+    targets.forEach(function(t,i){ if(t && t.getBoundingClientRect().top<=y) cur=i; });
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) cur=targets.length-1;
+    if(window.__pin!=null && Date.now()-window.__pinAt<900) cur=window.__pin;
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  links.forEach(function(a,i){a.addEventListener('click',function(){window.__pin=i;window.__pinAt=Date.now();setTimeout(update,950)})});
+  addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
+})();
+</script>
+<script data-own="">
+(function(){
+  var view=document.querySelector('[data-view=webos]');
+  var links=[].slice.call(document.querySelectorAll('[data-view=webos] .side a'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function update(){
+    if(!view||view.hidden) return;
+    var y=window.innerHeight*0.35, cur=0;
+    targets.forEach(function(t,i){ if(t && t.getBoundingClientRect().top<=y) cur=i; });
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) cur=targets.length-1;
+    if(window.__wpin!=null && Date.now()-window.__wpinAt<900) cur=window.__wpin;
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  links.forEach(function(a,i){a.addEventListener('click',function(){window.__wpin=i;window.__wpinAt=Date.now();setTimeout(update,950)})});
+  addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); addEventListener('hashchange',function(){setTimeout(update,50)}); update();
+})();
+</script>
+<script data-own="">
+(function(){
+  var kd=document.querySelector('.kd'); if(!kd) return;
+  var tap=kd.querySelector('.kd-tap'), chips=kd.querySelectorAll('.kd-chip'), go=kd.querySelector('.kd-go'), cnt=go.querySelector('b');
+  var timers=[], auto=true;
+  function set(n){ kd.setAttribute('data-step',n); if(n==2||n==1){chips.forEach(function(c){c.classList.remove('on')}); upd();} }
+  function upd(){ var k=kd.querySelectorAll('.kd-chip.on').length; cnt.textContent=k; go.classList.toggle('ready',k>0); }
+  function clear(){ timers.forEach(clearTimeout); timers=[]; tap.classList.remove('show','press'); }
+  function at(ms,f){ timers.push(setTimeout(f,ms)); }
+  function moveTo(el){ var r=el.getBoundingClientRect(), p=el.parentNode.getBoundingClientRect(); tap.style.left=(r.left-p.left+r.width/2)+'px'; tap.style.top=(r.top-p.top+r.height/2)+'px'; }
+  function press(el,after){ moveTo(el); tap.classList.add('show'); at(600,function(){tap.classList.add('press')}); at(780,function(){tap.classList.remove('press'); after&&after();}); }
+  function play(){
+    clear(); set(1); var t=0;
+    at(t+=1400,function(){press(kd.querySelector('.h1'),function(){set(2)})});
+    t+=1200;
+    [0,1,2].forEach(function(i){ at(t+=900,function(){press(chips[i],function(){chips[i].classList.add('on');upd();})}) });
+    at(t+=1100,function(){press(go,function(){set(3)})});
+    at(t+=1700,function(){press(kd.querySelector('.h3'),function(){set(4); at(500,function(){tap.classList.remove('show')});})});
+    at(t+=4200,function(){ if(auto) play(); });
+  }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&auto&&!timers.length) play(); if(!e.isIntersecting&&auto) clear(); }) },{threshold:.35});
+  io.observe(kd);
+  var v=document.querySelector('.dc-phone video'), sb=document.querySelector('.dc-snd');
+  sb.addEventListener('click',function(){ v.muted=!v.muted; if(!v.muted){v.currentTime=0;v.play();} sb.textContent=v.muted?'Sound off':'Sound on'; sb.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off'); });
+})();
+document.querySelectorAll('.ba input').forEach(function(r){r.addEventListener('input',function(){r.parentNode.style.setProperty('--p',r.value+'%')})});
+(function(){
+  var view=document.querySelector('[data-view=ax-fair]');
+  var links=[].slice.call(document.querySelectorAll('[data-view=ax-fair] .side a'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function update(){
+    if(!view||view.hidden) return;
+    var y=window.innerHeight*0.35, cur=0;
+    targets.forEach(function(t,i){ if(t && t.getBoundingClientRect().top<=y) cur=i; });
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) cur=targets.length-1;
+    if(window.__xpin!=null && Date.now()-window.__xpinAt<900) cur=window.__xpin;
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  links.forEach(function(a,i){a.addEventListener('click',function(){window.__xpin=i;window.__xpinAt=Date.now();setTimeout(update,950)})});
+  addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); addEventListener('hashchange',function(){setTimeout(update,50)}); update();
+})();
+</script>
+<script data-own="">
+(function(){
+  var views=[].slice.call(document.querySelectorAll('[data-view]'));
+  function show(name,el){
+    views.forEach(function(v){v.hidden=v.getAttribute('data-view')!==name});
+    requestAnimationFrame(function(){ if(el) el.scrollIntoView(); else window.scrollTo(0,0); window.dispatchEvent(new Event('scroll')); });
+  }
+  function route(){
+    var h=decodeURIComponent(location.hash.slice(1));
+    if(!h||h==='home'){show('home');return}
+    var v=document.querySelector('[data-view="'+h+'"]'); if(v){show(h);return}
+    var el=document.getElementById(h);
+    if(el){var p=el.closest('[data-view]'); show(p?p.getAttribute('data-view'):'home',el)} else show('home');
+  }
+  addEventListener('hashchange',route); route();
+})();
+(async function(){
+  var art=null;
+  try{ if(window.claude&&window.claude.use) art=await window.claude.use('artifact'); }catch(e){ art=null; }
+  if(!art) return;
+  var root=document.documentElement, orig=null;
+  var bar=document.createElement('div'); bar.className='ed-bar'; bar.setAttribute('data-ed','');
+  var msg=document.createElement('span'); msg.className='msg'; msg.setAttribute('role','status');
+  var bEdit=btn('Edit text','pri'), bSave=btn('Save','pri'), bCancel=btn('Cancel','');
+  function btn(t,c){var b=document.createElement('button'); b.type='button'; b.textContent=t; if(c) b.className=c; return b;}
+  bar.append(msg,bEdit,bCancel,bSave); document.body.appendChild(bar); mode(false);
+  function els(){return [].slice.call(document.querySelectorAll('[data-k]'))}
+  function mode(on){
+    root.classList.toggle('editing',on); bEdit.hidden=on; bSave.hidden=!on; bCancel.hidden=!on;
+    els().forEach(function(e){ if(on){e.setAttribute('contenteditable','true'); e.spellcheck=false;} else e.removeAttribute('contenteditable'); });
+  }
+  bEdit.onclick=function(){ orig={}; els().forEach(function(e){orig[e.dataset.k]=e.innerHTML}); msg.textContent='Click any text to change it.'; mode(true); };
+  bCancel.onclick=function(){ els().forEach(function(e){ if(orig&&e.dataset.k in orig) e.innerHTML=orig[e.dataset.k]; }); msg.textContent=''; mode(false); };
+  document.addEventListener('click',function(e){ if(root.classList.contains('editing')&&e.target.closest('a')&&!e.target.closest('[data-ed]')) e.preventDefault(); },true);
+  document.addEventListener('keydown',function(e){ if(root.classList.contains('editing')&&e.key==='Enter'&&e.target.closest('[data-k]')) e.preventDefault(); },true);
+  document.addEventListener('paste',function(e){ if(!root.classList.contains('editing')||!e.target.closest||!e.target.closest('[data-k]')) return; e.preventDefault(); var t=(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\s*\n\s*/g,' '); document.execCommand('insertText',false,t); },true);
+  var OK={STRONG:1,B:1,EM:1,I:1,MARK:1,BR:1,SPAN:1,SMALL:1,SUP:1,A:1};
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function clean(node){
+    var out='';
+    node.childNodes.forEach(function(n){
+      if(n.nodeType===3){out+=esc(n.nodeValue);return}
+      if(n.nodeType!==1) return;
+      var inner=clean(n), tag=n.tagName;
+      if(!OK[tag]){out+=inner;return}
+      var t=tag.toLowerCase(), at='';
+      var cls=n.getAttribute('class'); if(cls&&/^[\w\s-]+$/.test(cls)) at+=' class="'+cls+'"';
+      if(t==='a'){var h=n.getAttribute('href')||''; if(/^(#|https:\/\/)/.test(h)) at+=' href="'+esc(h).replace(/"/g,'&quot;')+'"';}
+      out+= t==='br' ? '<br>' : '<'+t+at+'>'+inner+'</'+t+'>';
+    });
+    return out;
+  }
+  bSave.onclick=async function(){
+    var changed=els().filter(function(e){return orig&&orig[e.dataset.k]!==e.innerHTML});
+    if(!changed.length){ msg.textContent='No changes to save.'; mode(false); return; }
+    bSave.disabled=true; msg.textContent='Saving…';
+    try{
+      var r=await fetch(location.href.split('#')[0],{cache:'no-store'});
+      if(!r.ok) throw new Error('source');
+      var doc=new DOMParser().parseFromString(await r.text(),'text/html');
+      changed.forEach(function(e){ var t=doc.querySelector('[data-k="'+e.dataset.k+'"]'); if(t) t.innerHTML=clean(e); });
+      [].slice.call(doc.head.children).forEach(function(n){ if(!n.hasAttribute('data-own')) n.remove(); });
+      [].slice.call(doc.querySelectorAll('body script:not([data-own]), [data-ed]')).forEach(function(n){n.remove()});
+      doc.documentElement.removeAttribute('data-theme'); doc.documentElement.classList.remove('editing');
+      if(!doc.documentElement.getAttribute('class')) doc.documentElement.removeAttribute('class');
+      var html='<!DOCTYPE html>\n'+doc.documentElement.outerHTML;
+      await art.publish(html);
+      msg.textContent='Saved.'; mode(false);
+    }catch(err){
+      var c=(err&&(err.code||err.name||err.message))||'';
+      if(/conflict/i.test(c)) msg.textContent='Someone saved a newer version. The page will reload with it.';
+      else if(/not_writer|not_granted/i.test(c)) msg.textContent='You can view this page but not edit it.';
+      else if(c==='source') msg.textContent='Couldn’t read the page to save it. Try again.';
+      else msg.textContent='Couldn’t save. Try again.';
+    }finally{ bSave.disabled=false; }
+  };
+})();
+</script>
+</body>
+</html>
